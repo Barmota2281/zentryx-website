@@ -188,25 +188,6 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.detail-page {
-  --bg: #09080D;
-  --surface: #100E17;
-  --surface-elevated: #161321;
-  --border: #231E36;
-  --border-strong: #382F57;
-  --accent: #7C3AED;
-  --accent-light: #9D6BFF;
-  --text: #F4F4F6;
-  --text-dim: #9895A6;
-  --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
-
-  min-height: 100vh;
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  line-height: 1.6;
-}
-
 .container {
   max-width: 1040px;
   margin: 0 auto;
