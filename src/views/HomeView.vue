@@ -51,6 +51,8 @@ const competencies = [
     icon: 'web',
     title: 'Веб-разработка',
     desc: 'SPA-приложения, корпоративные сайты, порталы и посадочные страницы с чистой архитектурой и адаптивной вёрсткой.',
+    timeline: 'от 5 дней',
+    price: 'от 120 000 ₸',
     stack: ['Vue 3', 'Vue Router', 'JavaScript / TS', 'REST API']
   },
   {
@@ -58,6 +60,8 @@ const competencies = [
     icon: 'software',
     title: 'Корпоративный софт',
     desc: 'Десктоп-приложения и внутренние системы автоматизации: учёт клиентов, транзакций, складских и рабочих процессов.',
+    timeline: 'от 14 дней',
+    price: 'от 250 000 ₸',
     stack: ['C#', '.NET', 'WPF', 'PostgreSQL']
   },
   {
@@ -65,6 +69,8 @@ const competencies = [
     icon: '3d',
     title: '3D-моделирование',
     desc: 'Создание 3D-моделей, предметная визуализация, ассеты для веб-интерфейсов, игр и презентационных материалов.',
+    timeline: 'от 3 дней',
+    price: 'от 60 000 ₸',
     stack: ['Blender', 'Low / High Poly', 'Текстурирование', 'Рендеринг']
   },
   {
@@ -72,6 +78,8 @@ const competencies = [
     icon: 'bots',
     title: 'Боты и интеграции',
     desc: 'Автоматизация уведомлений, парсинг данных, Telegram-боты и связка внутренних сервисов с внешними API.',
+    timeline: 'от 3 дней',
+    price: 'от 70 000 ₸',
     stack: ['Python', 'C#', 'Telegram API', 'Linux / Docker']
   }
 ];
@@ -255,7 +263,7 @@ const closeMobileMenu = () => {
         <div class="container">
           <div class="section-head">
             <span class="mono-label">02 / КОМПЕТЕНЦИИ</span>
-            <h2 class="section-title">Направления работы</h2>
+            <h2 class="section-title">Направления, сроки и бюджет</h2>
           </div>
 
           <div class="comp-grid">
@@ -286,7 +294,12 @@ const closeMobileMenu = () => {
                     <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                   </svg>
                 </span>
-                <span class="comp-cell__code">{{ item.code }}</span>
+                <div class="comp-cell__top">
+                  <div class="comp-cell__estimates">
+                    <span>{{ item.timeline }}</span>
+                    <span class="comp-cell__price">{{ item.price }}</span>
+                  </div>
+                </div>
               </div>
 
               <h3 class="comp-cell__title">{{ item.title }}</h3>
@@ -844,10 +857,35 @@ const closeMobileMenu = () => {
   justify-content: center;
 }
 
+.comp-cell__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
 .comp-cell__code {
   font-family: var(--mono), serif;
   font-size: 0.8rem;
   color: var(--accent-light);
+}
+
+.comp-cell__estimates {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono), sans-serif;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.comp-cell__price {
+  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  padding: 2px 8px;
+  border-radius: 4px;
 }
 
 .comp-cell__title {
