@@ -13,13 +13,13 @@
     "start": "serve -s dist -l $PORT"
   },
   "dependencies": {
-    "@vitejs/plugin-vue": "^5.2.4",
     "serve": "^14.2.8",
     "vue": "^3.5.46",
     "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@vitejs/devtools": "^0.8.3",
+    "@vitejs/plugin-vue": "^6.0.11",
     "vite": "^8.4.0",
     "vite-plugin-vue-devtools": "^8.2.1"
   }
