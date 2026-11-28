@@ -12,7 +12,6 @@ import TeamSection from '../components/TeamSection.vue';
     <HeroSection />
     <ProjectsSection />
     <ServicesSection />
-    <TeamSection />
     <ProcessSection />
     <ContactSection />
   </main>
