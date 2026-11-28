@@ -66,7 +66,7 @@ onUnmounted(() => {
     <header class="header">
       <div class="container header__inner">
         <RouterLink to="/" class="back-link">← На главную</RouterLink>
-        <span class="mono-tag">ZENTRYX // CASE {{ project?.index }}</span>
+        <span class="mono-tag">ZENTRYX // PROJECT {{ project?.index }}</span>
       </div>
     </header>
 
