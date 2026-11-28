@@ -21,23 +21,6 @@
           Смотреть портфолио
         </RouterLink>
       </div>
-
-      <div class="hero__stats">
-        <div class="stat-item">
-          <span class="stat-item__value">4</span>
-          <span class="stat-item__label">разработчика в ядре команды</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-item__value">Web + C#</span>
-          <span class="stat-item__label">от лендингов до десктоп-CRM</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat-item">
-          <span class="stat-item__value">5–7 дней</span>
-          <span class="stat-item__label">цикл демонстрации прогресса</span>
-        </div>
-      </div>
     </div>
   </section>
 </template>
