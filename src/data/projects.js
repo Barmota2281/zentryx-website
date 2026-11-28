@@ -52,7 +52,7 @@ export const projects = [
       },
       {
         url: '/images/projects/ozonekz-2.webp',
-        caption: 'Блок услуг и расчёта стоимости обработки помещений'
+        caption: 'Блок обратной связи'
       }
     ]
   },
