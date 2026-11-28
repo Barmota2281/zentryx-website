@@ -11,7 +11,7 @@ const router = createRouter({
       component: HomeView
     },
     {
-      path: '/projects/:id',
+      path: '/projects/:slug',
       name: 'project-detail',
       component: ProjectDetailView
     },
@@ -23,8 +23,7 @@ const router = createRouter({
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition;
     if (to.hash) return { el: to.hash, behavior: 'smooth' };
-    if (to.path !== from.path) return { top: 0 };
-    return false;
+    return { top: 0 };
   }
 });
 
