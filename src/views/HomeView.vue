@@ -104,8 +104,8 @@ const closeMobileMenu = () => {
         </RouterLink>
 
         <nav class="nav" aria-label="Основная навигация">
-          <a href="#projects">Проекты</a>
           <a href="#competencies">Компетенции</a>
+          <a href="#projects">Проекты</a>
           <a href="#process">Этапы</a>
           <a href="#testimonials">Отзывы</a>
           <a href="#faq">FAQ</a>
@@ -124,8 +124,8 @@ const closeMobileMenu = () => {
       </div>
 
       <nav v-if="isMobileMenuOpen" class="mobile-nav" aria-label="Мобильная навигация">
-        <a href="#projects" @click="closeMobileMenu">Проекты</a>
         <a href="#competencies" @click="closeMobileMenu">Компетенции</a>
+        <a href="#projects" @click="closeMobileMenu">Проекты</a>
         <a href="#process" @click="closeMobileMenu">Этапы</a>
         <a href="#testimonials" @click="closeMobileMenu">Отзывы</a>
         <a href="#faq" @click="closeMobileMenu">FAQ</a>
@@ -212,57 +212,11 @@ const closeMobileMenu = () => {
         </div>
       </section>
 
-      <!-- Портфолио -->
-      <section id="projects" class="section">
-        <div class="container">
-          <div class="section-head">
-            <span class="mono-label">01 / ПОРТФОЛИО</span>
-            <h2 class="section-title">Выполненные проекты</h2>
-          </div>
-
-          <div class="projects-grid">
-            <RouterLink
-              v-for="project in projects"
-              :key="project.slug"
-              :to="`/projects/${project.slug}`"
-              class="project-card"
-            >
-              <div class="project-card__media">
-                <img
-                  :src="project.cover"
-                  :alt="project.title"
-                  loading="lazy"
-                  @error="handleImgError"
-                />
-                <span class="project-card__fallback">{{ project.title }}</span>
-              </div>
-
-              <div class="project-card__body">
-                <div class="project-card__meta">
-                  <span>{{ project.category }}</span>
-                  <span>{{ project.year }}</span>
-                </div>
-
-                <h3 class="project-card__title">{{ project.title }}</h3>
-                <p class="project-card__summary">{{ project.summary }}</p>
-
-                <div class="project-card__bottom">
-                  <div class="tags">
-                    <span v-for="tech in project.stack" :key="tech" class="tag">{{ tech }}</span>
-                  </div>
-                  <span class="project-card__link">Открыть проект и скриншоты →</span>
-                </div>
-              </div>
-            </RouterLink>
-          </div>
-        </div>
-      </section>
-
       <!-- Компетенции (с понятными иконками) -->
       <section id="competencies" class="section">
         <div class="container">
           <div class="section-head">
-            <span class="mono-label">02 / КОМПЕТЕНЦИИ</span>
+            <span class="mono-label">01 / КОМПЕТЕНЦИИ</span>
             <h2 class="section-title">Направления, сроки и бюджет</h2>
           </div>
 
@@ -308,6 +262,52 @@ const closeMobileMenu = () => {
                 <span v-for="tag in item.stack" :key="tag" class="tag">{{ tag }}</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Портфолио -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="mono-label">02 / ПОРТФОЛИО</span>
+            <h2 class="section-title">Выполненные проекты</h2>
+          </div>
+
+          <div class="projects-grid">
+            <RouterLink
+              v-for="project in projects"
+              :key="project.slug"
+              :to="`/projects/${project.slug}`"
+              class="project-card"
+            >
+              <div class="project-card__media">
+                <img
+                  :src="project.cover"
+                  :alt="project.title"
+                  loading="lazy"
+                  @error="handleImgError"
+                />
+                <span class="project-card__fallback">{{ project.title }}</span>
+              </div>
+
+              <div class="project-card__body">
+                <div class="project-card__meta">
+                  <span>{{ project.category }}</span>
+                  <span>{{ project.year }}</span>
+                </div>
+
+                <h3 class="project-card__title">{{ project.title }}</h3>
+                <p class="project-card__summary">{{ project.summary }}</p>
+
+                <div class="project-card__bottom">
+                  <div class="tags">
+                    <span v-for="tech in project.stack" :key="tech" class="tag">{{ tech }}</span>
+                  </div>
+                  <span class="project-card__link">Открыть проект и скриншоты →</span>
+                </div>
+              </div>
+            </RouterLink>
           </div>
         </div>
       </section>
