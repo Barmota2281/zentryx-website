@@ -16,3 +16,4 @@ pnpm-debug.log*
 # Editor / OS
 .DS_Store
 Thumbs.db
+/.idea/discord.xml
