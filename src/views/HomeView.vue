@@ -1,8 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue';
-import FaqSection from '../components/FaqSection.vue';
-import ProcessSection from '../components/ProcessSection.vue';
-import TestimonialsSection from '../components/TestimonialsSection.vue';
+import FaqSection from '../components/home/FaqSection.vue';
+import ProcessSection from '../components/home/ProcessSection.vue';
+import TestimonialsSection from '../components/home/TestimonialsSection.vue';
 import { projects } from '../data/projects';
 
 const isMobileMenuOpen = ref(false);
