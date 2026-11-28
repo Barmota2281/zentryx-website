@@ -107,7 +107,7 @@ const handleImgError = (e) => {
                   <div class="tags">
                     <span v-for="tech in project.stack" :key="tech" class="tag">{{ tech }}</span>
                   </div>
-                  <span class="project-card__link">Открыть кейс и скриншоты →</span>
+                  <span class="project-card__link">Открыть кейс и скриншоты</span>
                 </div>
               </div>
             </RouterLink>
