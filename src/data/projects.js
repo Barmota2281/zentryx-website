@@ -7,7 +7,7 @@ export const filters = [
 
 export const projects = [
   {
-    slug: 'fitness-automation',
+    slug: 'bosstangym',
     index: '01',
     title: 'Система автоматизации фитнес-клуба',
     category: 'Коммерческий заказ · Desktop & Backend',
