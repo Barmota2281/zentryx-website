@@ -1,44 +1,22 @@
 <script setup>
-const steps = [
-  {
-    num: '01',
-    duration: '1–2 дня',
-    title: 'Брифинг и оценка',
-    desc: 'Разбираем задачу, определяем архитектуру и стек, фиксируем этапы и точные сроки без скрытых доплат.'
-  },
-  {
-    num: '02',
-    duration: '2–4 дня',
-    title: 'Прототип и схема БД',
-    desc: 'Проектируем структуру экранов, логику ролей и базу данных, чтобы интерфейс был понятен с первого клика.'
-  },
-  {
-    num: '03',
-    duration: 'цикл 5–7 дней',
-    title: 'Итеративная сборка',
-    desc: 'Пишем код, верстаем и каждые 5–7 дней показываем рабочее демо, чтобы вы сразу видели прогресс.'
-  },
-  {
-    num: '04',
-    duration: 'релиз',
-    title: 'Тесты, деплой и код',
-    desc: 'Проверяем сценарии работы, разворачиваем проект на сервере, передаём репозиторий и остаёмся на связи.'
-  }
-];
+import { useLanguage } from '../../i18n';
+
+const { content } = useLanguage();
+const steps = ['01', '02', '03', '04'];
 </script>
 
 <template>
   <section id="process" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="mono-label">03 / ПРОЦЕСС</span>
-        <h2 class="section-title">Как строится работа</h2>
+        <span class="mono-label">03 / {{ content().sectionLabels.process }}</span>
+        <h2 class="section-title">{{ content().process.heading }}</h2>
       </div>
 
       <ol class="timeline">
-        <li v-for="step in steps" :key="step.num" class="timeline-step">
+        <li v-for="(step, index) in content().process.steps" :key="steps[index]" class="timeline-step">
           <div class="timeline-step__axis" aria-hidden="true">
-            <span class="timeline-step__node">{{ step.num }}</span>
+            <span class="timeline-step__node">{{ steps[index] }}</span>
           </div>
 
           <div class="timeline-step__card">

@@ -1,4 +1,8 @@
 <script setup>
+import { useLanguage } from '../../i18n';
+
+const { content } = useLanguage();
+
 const competencies = [
   {
     code: '01',
@@ -43,12 +47,12 @@ const competencies = [
   <section id="competencies" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="mono-label">01 / КОМПЕТЕНЦИИ</span>
-        <h2 class="section-title">Направления, сроки и бюджет</h2>
+        <span class="mono-label">01 / {{ content().sectionLabels.competencies }}</span>
+        <h2 class="section-title">{{ content().competencies.heading }}</h2>
       </div>
 
       <div class="comp-grid">
-        <div v-for="item in competencies" :key="item.code" class="comp-cell">
+        <div v-for="(item, index) in competencies" :key="item.code" class="comp-cell">
           <div class="comp-cell__head">
             <span class="comp-cell__icon" aria-hidden="true">
               <!-- Web -->
@@ -77,13 +81,13 @@ const competencies = [
             </span>
 
             <div class="comp-cell__estimates">
-              <span>{{ item.timeline }}</span>
-              <span class="comp-cell__price">{{ item.price }}</span>
+              <span>{{ content().competencies.items[index].timeline }}</span>
+              <span class="comp-cell__price">{{ content().competencies.items[index].price }} {{ item.price.replace(/^от\s*/, '') }}</span>
             </div>
           </div>
 
-          <h3 class="comp-cell__title">{{ item.title }}</h3>
-          <p class="comp-cell__desc">{{ item.desc }}</p>
+          <h3 class="comp-cell__title">{{ content().competencies.items[index].title }}</h3>
+          <p class="comp-cell__desc">{{ content().competencies.items[index].desc }}</p>
           <div class="tags">
             <span v-for="tag in item.stack" :key="tag" class="tag">{{ tag }}</span>
           </div>

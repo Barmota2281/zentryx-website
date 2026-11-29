@@ -1,5 +1,8 @@
 <script setup>
+import { useLanguage } from '../../i18n';
+
 const currentYear = new Date().getFullYear();
+const { content } = useLanguage();
 </script>
 
 <template>
@@ -12,12 +15,12 @@ const currentYear = new Date().getFullYear();
             <span class="brand__name">ZENTRYX</span>
           </RouterLink>
           <p class="footer__desc">
-            Проектируем веб-сервисы, корпоративный софт на C# и 3D-графику под задачи бизнеса.
+            {{ content().footer.description }}
           </p>
         </div>
 
         <div class="footer__col">
-          <span class="footer__heading">КОНТАКТЫ</span>
+          <span class="footer__heading">{{ content().footer.contacts }}</span>
           <div class="footer__contacts">
             <a
               href="https://t.me/your_zentryx_username"
@@ -44,7 +47,7 @@ const currentYear = new Date().getFullYear();
 
       <div class="footer__bottom">
         <span>© {{ currentYear }} ZENTRYX</span>
-        <span>РАЗРАБОТКА ПО · WEB · 3D</span>
+        <span>{{ content().footer.tagline }}</span>
       </div>
     </div>
   </footer>

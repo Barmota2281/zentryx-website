@@ -326,26 +326,54 @@ onUnmounted(() => {
 
 .language-switch {
   display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  background: var(--surface);
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgb(157 107 255 / 22%);
+  border-radius: 999px;
+  background: rgb(16 14 23 / 88%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 4%);
 }
 
 .language-switch button {
-  padding: 5px 8px;
+  display: inline-flex;
+  min-width: 42px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 999px;
   background: transparent;
   color: var(--text-dim);
-  font: 600 0.72rem var(--mono), sans-serif;
+  font: 600 0.7rem var(--mono), sans-serif;
   cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
 }
 
-.language-switch button:hover,
 .language-switch .language-switch__button--active {
-  background: var(--accent);
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
   color: #fff;
+  box-shadow: 0 2px 10px rgb(124 58 237 / 32%), inset 0 1px rgb(255 255 255 / 18%);
+}
+
+.language-switch .language-switch__button--active::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  content: '';
+}
+
+.language-switch button:not(.language-switch__button--active):hover {
+  background: rgb(157 107 255 / 10%);
+  color: var(--text);
+}
+
+.language-switch button:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
 }
 
 .back-link {

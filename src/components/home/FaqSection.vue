@@ -1,55 +1,13 @@
 <script setup>
 import { ref } from 'vue';
+import { useLanguage } from '../../i18n';
 
-const faqs = [
-  {
-    id: 'no-tz',
-    code: '01',
-    question: 'Что делать, если у нас пока нет готового технического задания?',
-    answer:
-      'На старте достаточно описать задачу своими словами. Мы проведём короткое обсуждение в Telegram или на созвоне, поможем структурировать функционал, подберём стек и зафиксируем понятный план работ до начала разработки.'
-  },
-  {
-    id: 'timeline-price',
-    code: '02',
-    question: 'Сколько времени занимает разработка и от чего зависит стоимость?',
-    answer:
-      'Посадочная страница или Telegram-бот обычно занимают от 5 до 14 дней, корпоративная система учёта или портал — от 3 до 6 недель. Бюджет зависит от объёма логики, базы данных и интеграций: после брифинга называем точную оценку по этапам.'
-  },
-  {
-    id: 'payment',
-    code: '03',
-    question: 'Как строится оплата и работаете ли вы по этапам?',
-    answer:
-      'Проект делится на понятные этапы со сроком 5–7 дней каждый. После демонстрации промежуточного результата и согласования вы переходите к следующему этапу — оплата идёт последовательно, без скрытых доплат.'
-  },
-  {
-    id: 'direct-contact',
-    code: '04',
-    question: 'Мы действительно общаемся напрямую с разработчиками?',
-    answer:
-      'Да. В команде нет менеджеров-посредников: вы обсуждаете детали напрямую с инженерами, которые пишут код, проектируют БД и интерфейс. Это убирает испорченный телефон и ускоряет правки.'
-  },
-  {
-    id: 'ownership',
-    code: '05',
-    question: 'Кому принадлежат исходный код, 3D-ассеты и доступы?',
-    answer:
-      'Полностью вам. По завершении передаём репозиторий с исходным кодом, исходники моделей/материалов, настраиваем хостинг или сервер на ваши аккаунты без привязки к нашей команде.'
-  },
-  {
-    id: 'support',
-    code: '06',
-    question: 'Что происходит после запуска — есть ли поддержка?',
-    answer:
-      'Помогаем с деплоем и первичной настройкой, проверяем стабильность в работе и остаёмся на связи для исправления багов или дальнейшего развития проекта новыми модулями.'
-  }
-];
+const { content } = useLanguage();
 
-const openId = ref(faqs[0].id);
+const openId = ref(0);
 
-const toggleItem = (id) => {
-  openId.value = openId.value === id ? null : id;
+const toggleItem = (index) => {
+  openId.value = openId.value === index ? null : index;
 };
 </script>
 
@@ -59,38 +17,37 @@ const toggleItem = (id) => {
       <div class="faq-grid">
         <div class="faq-aside">
           <span class="mono-label">05 / FAQ</span>
-          <h2 class="section-title">Частые вопросы</h2>
+          <h2 class="section-title">{{ content().faq.heading }}</h2>
           <p class="faq-aside__desc">
-            Ключевые детали по срокам, оплате и передаче прав. Если вашего вопроса нет в списке —
-            напишите напрямую.
+            {{ content().faq.description }}
           </p>
-          <a href="#contact" class="btn btn--ghost">Задать вопрос</a>
+          <a href="#contact" class="btn btn--ghost">{{ content().faq.ask }}</a>
         </div>
 
         <div class="faq-list">
           <div
-            v-for="item in faqs"
-            :key="item.id"
-            :class="['faq-item', { 'faq-item--open': openId === item.id }]"
+            v-for="(item, index) in content().faq.items"
+            :key="index"
+            :class="['faq-item', { 'faq-item--open': openId === index }]"
           >
             <button
               type="button"
               class="faq-trigger"
-              :aria-expanded="openId === item.id"
-              :aria-controls="`faq-panel-${item.id}`"
-              @click="toggleItem(item.id)"
+              :aria-expanded="openId === index"
+              :aria-controls="`faq-panel-${index}`"
+              @click="toggleItem(index)"
             >
               <span class="faq-trigger__left">
-                <span class="faq-trigger__code">{{ item.code }}</span>
+                <span class="faq-trigger__code">{{ String(index + 1).padStart(2, '0') }}</span>
                 <span class="faq-trigger__title">{{ item.question }}</span>
               </span>
 
               <span class="faq-trigger__icon" aria-hidden="true">
-                {{ openId === item.id ? '−' : '+' }}
+                {{ openId === index ? '−' : '+' }}
               </span>
             </button>
 
-            <div :id="`faq-panel-${item.id}`" class="faq-panel" role="region">
+            <div :id="`faq-panel-${index}`" class="faq-panel" role="region">
               <div class="faq-panel__inner">
                 <p class="faq-answer">{{ item.answer }}</p>
               </div>

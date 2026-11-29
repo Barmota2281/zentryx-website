@@ -1,68 +1,72 @@
 <script setup>
 import { computed, ref } from 'vue';
 
+import { useLanguage } from '../../i18n';
+
+const { locale, content } = useLanguage();
 const activeHeroTab = ref('fitness-automation');
 
-const heroCases = {
+const heroCases = computed(() => ({
   'fitness-automation': {
-    slug: 'fitness-automation',
+    slug: 'bosstangym',
     tabLabel: '01 CRM / C#',
     windowTitle: 'case://fitness-automation',
-    category: 'Desktop & Backend · C# / .NET',
-    title: 'Система автоматизации фитнес-клуба',
-    metrics: [
-      { label: 'Оформление клиента', value: 'секунды' },
-      { label: 'Ошибки в кассе', value: 'исключены' }
-    ],
-    modules: [
-      { name: 'База клиентов и поиск', status: 'WPF / SQL' },
-      { name: 'Контроль абонементов', status: 'Роли доступа' },
-      { name: 'Учёт продаж и аналитика', status: 'REST API' }
-    ]
+    category: locale.value === 'kk' ? 'Десктоп және бэкенд · C# / .NET' : 'Desktop & Backend · C# / .NET',
+    title: locale.value === 'kk' ? 'Фитнес-клубты автоматтандыру жүйесі' : 'Система автоматизации фитнес-клуба',
+    metrics: [0, 1].map((index) => ({
+      label: content().hero.metrics[index][0],
+      value: content().hero.metrics[index][1]
+    })),
+    modules: [0, 1, 2].map((index) => ({
+      name: content().hero.modules[index],
+      status: ['WPF / SQL', locale.value === 'kk' ? 'Қолжетімділік рөлдері' : 'Роли доступа', 'REST API'][index]
+    }))
   },
   ozonekz: {
     slug: 'ozonekz',
     tabLabel: '02 WEB / VUE',
     windowTitle: 'case://ozonekz.kz',
-    category: 'Коммерческий сайт · Vue 3',
-    title: 'Ozonekz — сервис озонирования',
-    metrics: [
-      { label: 'Мобильный трафик', value: 'адаптивно' },
-      { label: 'Обработка заявок', value: 'в 1 клик' }
-    ],
-    modules: [
-      { name: 'Калькулятор стоимости', status: 'Интерактив' },
-      { name: 'Блок снятия возражений', status: 'UX-структура' },
-      { name: 'Точки входа в мессенджеры', status: 'TG / WA' }
-    ]
+    category: locale.value === 'kk' ? 'Коммерциялық сайт · Vue 3' : 'Коммерческий сайт · Vue 3',
+    title: 'Ozonekz',
+    metrics: [2, 3].map((index) => ({
+      label: content().hero.metrics[index][0],
+      value: content().hero.metrics[index][1]
+    })),
+    modules: [3, 4, 5].map((index) => ({
+      name: content().hero.modules[index],
+      status: [
+        locale.value === 'kk' ? 'Интерактивті' : 'Интерактив',
+        'UX',
+        'TG / WA'
+      ][index - 3]
+    }))
   }
-};
+}));
 
-const activeHeroCase = computed(() => heroCases[activeHeroTab.value]);
+const activeHeroCase = computed(() => heroCases.value[activeHeroTab.value]);
 </script>
 
 <template>
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__main">
-        <p class="mono-label">// РАЗРАБОТКА ПО · WEB · 3D</p>
+        <p class="mono-label">// {{ content().footer.tagline }}</p>
         <h1 class="hero__title">
-          Проектируем веб-сервисы, корпоративный софт и 3D-графику под задачи бизнеса.
+          {{ content().hero.headline }}
         </h1>
         <p class="hero__lead">
-          Инженерная команда Zentryx. Берём на себя полный цикл: от архитектуры базы данных и
-          бэкенда на C# до клиентских интерфейсов на Vue и 3D-ассетов.
+          {{ content().hero.lead }}
         </p>
         <div class="hero__actions">
-          <a href="#projects" class="btn btn--primary">Смотреть работы</a>
-          <a href="#contact" class="btn btn--ghost">Написать нам</a>
+          <a href="#projects" class="btn btn--primary">{{ content().hero.viewProjects }}</a>
+          <a href="#contact" class="btn btn--ghost">{{ content().hero.contact }}</a>
         </div>
       </div>
 
-      <aside class="hero-panel" aria-label="Ключевые проекты">
+      <aside class="hero-panel" :aria-label="content().hero.showcaseLabel">
         <div class="hero-panel__bar">
           <span class="hero-panel__path">{{ activeHeroCase.windowTitle }}</span>
-          <div class="hero-panel__tabs" role="tablist" aria-label="Выбор проекта для превью">
+          <div class="hero-panel__tabs" role="tablist" :aria-label="content().hero.choosePreview">
             <button
               v-for="item in Object.values(heroCases)"
               :key="item.slug"
@@ -111,7 +115,7 @@ const activeHeroCase = computed(() => heroCases[activeHeroTab.value]);
 
           <div class="hero-panel__footer">
             <RouterLink :to="`/projects/${activeHeroCase.slug}`" class="hero-panel__link">
-              Открыть проект и скриншоты
+              {{ content().hero.openCase }}
             </RouterLink>
           </div>
         </div>
