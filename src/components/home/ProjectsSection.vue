@@ -1,6 +1,12 @@
 <script setup>
+import { computed } from 'vue';
 import { projects } from '../../data/projects';
+import { useLanguage } from '../../i18n';
 
+const { locale, content } = useLanguage();
+const localizedProjects = computed(() =>
+  projects.map((project) => locale.value === 'kk' ? { ...project, ...project.kk } : project)
+);
 const handleImgError = (e) => {
   e.target.style.display = 'none';
 };
@@ -10,13 +16,13 @@ const handleImgError = (e) => {
   <section id="projects" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="mono-label">02 / ПОРТФОЛИО</span>
-        <h2 class="section-title">Выполненные проекты</h2>
+        <span class="mono-label">02 / {{ content().sectionLabels.portfolio }}</span>
+        <h2 class="section-title">{{ content().projects.heading }}</h2>
       </div>
 
       <div class="projects-grid">
         <RouterLink
-          v-for="project in projects"
+          v-for="project in localizedProjects"
           :key="project.slug"
           :to="`/projects/${project.slug}`"
           class="project-card"
@@ -44,7 +50,7 @@ const handleImgError = (e) => {
               <div class="tags">
                 <span v-for="tech in project.stack" :key="tech" class="tag">{{ tech }}</span>
               </div>
-              <span class="project-card__link">Открыть проект и скриншоты</span>
+              <span class="project-card__link">{{ content().projects.open }}</span>
             </div>
           </div>
         </RouterLink>

@@ -1,4 +1,10 @@
 <script setup>
+import { computed, ref } from 'vue';
+
+import { useLanguage } from '../../i18n';
+
+const { locale, content } = useLanguage();
+const activeHeroTab = ref('fitness-automation');
 
 </script>
 
@@ -6,17 +12,16 @@
   <section class="hero">
     <div class="container hero__grid">
       <div class="hero__main">
-        <p class="mono-label">// РАЗРАБОТКА ПО · WEB · 3D</p>
+        <p class="mono-label">// {{ content().footer.tagline }}</p>
         <h1 class="hero__title">
-          Проектируем веб-сервисы, корпоративный софт и 3D-графику под задачи бизнеса.
+          {{ content().hero.headline }}
         </h1>
         <p class="hero__lead">
-          Инженерная команда Zentryx. Берём на себя полный цикл: от архитектуры базы данных и
-          бэкенда на C# до клиентских интерфейсов на Vue и 3D-ассетов.
+          {{ content().hero.lead }}
         </p>
         <div class="hero__actions">
-          <a href="#projects" class="btn btn--primary">Смотреть работы</a>
-          <a href="#contact" class="btn btn--ghost">Написать нам</a>
+          <a href="#projects" class="btn btn--primary">{{ content().hero.viewProjects }}</a>
+          <a href="#contact" class="btn btn--ghost">{{ content().hero.contact }}</a>
         </div>
       </div>
     </div>

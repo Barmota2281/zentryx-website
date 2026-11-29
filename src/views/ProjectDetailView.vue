@@ -2,11 +2,21 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { projects } from '../data/projects';
+import { useLanguage } from '../i18n';
 
 const route = useRoute();
+const { locale, content, setLocale } = useLanguage();
+const languageOptions = [
+  { code: 'ru', label: 'RU' },
+  { code: 'kk', label: 'KZ' }
+];
+
+const localizeProject = (item) => locale.value === 'kk' ? { ...item, ...item.kk } : item;
 
 const project = computed(() =>
-    projects.find((item) => item.slug === route.params.slug)
+    projects
+      .filter((item) => item.slug === route.params.slug)
+      .map(localizeProject)[0]
 );
 
 const projectIndex = computed(() =>
@@ -14,12 +24,12 @@ const projectIndex = computed(() =>
 );
 
 const previousProject = computed(() =>
-    projectIndex.value > 0 ? projects[projectIndex.value - 1] : null
+    projectIndex.value > 0 ? localizeProject(projects[projectIndex.value - 1]) : null
 );
 
 const nextProject = computed(() =>
     projectIndex.value >= 0 && projectIndex.value < projects.length - 1
-        ? projects[projectIndex.value + 1]
+        ? localizeProject(projects[projectIndex.value + 1])
         : null
 );
 
@@ -79,8 +89,20 @@ onUnmounted(() => {
   <div class="detail-page">
     <header class="header">
       <div class="container header__inner">
-        <RouterLink to="/" class="back-link">← На главную</RouterLink>
+        <RouterLink to="/" class="back-link">{{ content().detail.home }}</RouterLink>
         <span class="mono-tag">ZENTRYX // PROJECT {{ project?.index }}</span>
+        <div class="language-switch" role="group" :aria-label="content().nav.language">
+          <button
+            v-for="language in languageOptions"
+            :key="language.code"
+            type="button"
+            :class="{ 'language-switch__button--active': locale === language.code }"
+            :aria-pressed="locale === language.code"
+            @click="setLocale(language.code)"
+          >
+            {{ language.label }}
+          </button>
+        </div>
       </div>
     </header>
 
@@ -105,7 +127,7 @@ onUnmounted(() => {
               class="gallery__main-img"
           />
           <button type="button" class="gallery__zoom-btn">
-            Открыть на весь экран ⤢
+            {{ content().detail.zoom }}
           </button>
         </div>
 
@@ -131,9 +153,9 @@ onUnmounted(() => {
       </section>
 
       <!-- Технический разбор (пунктирная карта маршрута к результату) -->
-      <section class="case-map" aria-label="Маршрут проекта: задача, реализация, результат">
+      <section class="case-map" :aria-label="content().detail.routeMap">
         <div class="case-map__header">
-          <span class="mono-label">ROUTE MAP // ОТ ЗАДАЧИ К РЕЗУЛЬТАТУ</span>
+          <span class="mono-label">{{ content().detail.routeMap }}</span>
           <span class="case-map__coords">01 · 02 · X</span>
         </div>
 
@@ -154,20 +176,20 @@ onUnmounted(() => {
             />
           </svg>
 
-          <span class="case-map__pin case-map__pin--start" title="Старт">
+          <span class="case-map__pin case-map__pin--start" :title="content().detail.startTitle">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="9" />
               <circle cx="12" cy="12" r="2.5" fill="currentColor" />
             </svg>
           </span>
 
-          <span class="case-map__pin case-map__pin--mid" title="Этап реализации">
+          <span class="case-map__pin case-map__pin--mid" :title="content().detail.implementationTitle">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="12 3 21 12 12 21 3 12 12 3" />
             </svg>
           </span>
 
-          <span class="case-map__pin case-map__pin--x" title="Результат">
+          <span class="case-map__pin case-map__pin--x" :title="content().detail.resultTitle">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
               <path d="M5 5l14 14" />
               <path d="M19 5L5 19" />
@@ -178,24 +200,24 @@ onUnmounted(() => {
         <div class="case-grid">
           <div class="case-block">
             <div class="case-block__head">
-              <span class="mono-label">01 // ЗАДАЧА</span>
-              <span class="case-block__mark">СТАРТ</span>
+              <span class="mono-label">01 // {{ content().detail.task }}</span>
+              <span class="case-block__mark">{{ content().detail.start }}</span>
             </div>
             <p>{{ project.task }}</p>
           </div>
 
           <div class="case-block">
             <div class="case-block__head">
-              <span class="mono-label">02 // РЕАЛИЗАЦИЯ</span>
-              <span class="case-block__mark">МАРШРУТ</span>
+              <span class="mono-label">02 // {{ content().detail.implementation }}</span>
+              <span class="case-block__mark">{{ content().detail.route }}</span>
             </div>
             <p>{{ project.architecture }}</p>
           </div>
 
           <div class="case-block case-block--treasure">
             <div class="case-block__head">
-              <span class="mono-label">03 // РЕЗУЛЬТАТ</span>
-              <span class="case-block__mark case-block__mark--x">✕ ЦЕЛЬ</span>
+              <span class="mono-label">03 // {{ content().detail.result }}</span>
+              <span class="case-block__mark case-block__mark--x">✕ {{ content().detail.goal }}</span>
             </div>
             <p>{{ project.outcome }}</p>
           </div>
@@ -205,8 +227,8 @@ onUnmounted(() => {
       <!-- CTA в мессенджеры -->
       <section class="detail-cta">
         <div>
-          <h3>Нужен похожий проект?</h3>
-          <p>Напишите нам в мессенджер — обсудим архитектуру и сроки.</p>
+          <h3>{{ content().detail.similar }}</h3>
+          <p>{{ content().detail.message }}</p>
         </div>
         <div class="detail-cta__buttons">
           <a href="https://t.me/your_zentryx_username" target="_blank" rel="noopener" class="btn btn--primary">
@@ -218,13 +240,13 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <nav class="project-pagination" aria-label="Навигация по проектам">
+      <nav class="project-pagination" :aria-label="content().detail.projectNavigation">
         <RouterLink
           v-if="previousProject"
           :to="`/projects/${previousProject.slug}`"
           class="project-pagination__link project-pagination__link--previous"
         >
-          <span class="project-pagination__direction">← Предыдущий проект</span>
+          <span class="project-pagination__direction">{{ content().detail.previous }}</span>
           <span class="project-pagination__title">{{ previousProject.title }}</span>
         </RouterLink>
         <span v-else class="project-pagination__spacer" aria-hidden="true"></span>
@@ -234,7 +256,7 @@ onUnmounted(() => {
           :to="`/projects/${nextProject.slug}`"
           class="project-pagination__link project-pagination__link--next"
         >
-          <span class="project-pagination__direction">Следующий проект →</span>
+          <span class="project-pagination__direction">{{ content().detail.next }}</span>
           <span class="project-pagination__title">{{ nextProject.title }}</span>
         </RouterLink>
         <span v-else class="project-pagination__spacer" aria-hidden="true"></span>
@@ -243,8 +265,8 @@ onUnmounted(() => {
 
     <!-- Если slug не найден -->
     <main v-else class="container not-found">
-      <h1>Проект не найден</h1>
-      <RouterLink to="/" class="btn btn--primary">Вернуться к проектам</RouterLink>
+      <h1>{{ content().detail.notFound }}</h1>
+      <RouterLink to="/" class="btn btn--primary">{{ content().detail.backToProjects }}</RouterLink>
     </main>
 
     <!-- Полноэкранный Lightbox -->
@@ -257,7 +279,7 @@ onUnmounted(() => {
           class="lightbox__nav lightbox__nav--prev"
           @click="prevSlide"
       >
-        ←
+        {{ content().detail.previous }}
       </button>
 
       <figure class="lightbox__figure">
@@ -273,7 +295,7 @@ onUnmounted(() => {
           class="lightbox__nav lightbox__nav--next"
           @click="nextSlide"
       >
-        →
+        {{ content().detail.next }}
       </button>
     </div>
   </div>
@@ -298,7 +320,60 @@ onUnmounted(() => {
   height: 64px;
   display: flex;
   justify-content: space-between;
+  gap: 16px;
   align-items: center;
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgb(157 107 255 / 22%);
+  border-radius: 999px;
+  background: rgb(16 14 23 / 88%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 4%);
+}
+
+.language-switch button {
+  display: inline-flex;
+  min-width: 42px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font: 600 0.7rem var(--mono), sans-serif;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.language-switch .language-switch__button--active {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: #fff;
+  box-shadow: 0 2px 10px rgb(124 58 237 / 32%), inset 0 1px rgb(255 255 255 / 18%);
+}
+
+.language-switch .language-switch__button--active::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  content: '';
+}
+
+.language-switch button:not(.language-switch__button--active):hover {
+  background: rgb(157 107 255 / 10%);
+  color: var(--text);
+}
+
+.language-switch button:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
 }
 
 .back-link {

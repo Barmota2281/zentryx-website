@@ -1,6 +1,8 @@
 <script setup>
 import { trackEvent } from '../../utils/analytics';
+import { useLanguage } from '../../i18n';
 
+const { content } = useLanguage();
 const onMessengerClick = (platform, location) => {
   trackEvent('contact_click', {
     messenger: platform, // 'telegram' или 'whatsapp'
@@ -14,11 +16,10 @@ const onMessengerClick = (platform, location) => {
     <div class="container">
       <div class="contact-panel">
         <div>
-          <span class="mono-label">06 / СВЯЗЬ</span>
-          <h2 class="section-title">Обсудить задачу</h2>
+          <span class="mono-label">06 / {{ content().sectionLabels.contact }}</span>
+          <h2 class="section-title">{{ content().contact.heading }}</h2>
           <p class="contact-panel__text">
-            Напишите напрямую в Telegram или WhatsApp — обсудим требования, стек и сроки без лишних
-            созвонов.
+            {{ content().contact.description }}
           </p>
         </div>
 
@@ -31,10 +32,9 @@ const onMessengerClick = (platform, location) => {
             @click="onMessengerClick('whatsapp', 'home_contact')"
           >
             <div>
-              <span class="social-link__label">Мессенджер</span>
+              <span class="social-link__label">{{ content().contact.messenger }}</span>
               <strong class="social-link__name">WhatsApp</strong>
             </div>
-            <span class="social-link__arrow">↗</span>
           </a>
 
           <a
@@ -45,10 +45,9 @@ const onMessengerClick = (platform, location) => {
             @click="onMessengerClick('telegram', 'home_contact')"
           >
             <div>
-              <span class="social-link__label">Мессенджер</span>
+              <span class="social-link__label">{{ content().contact.messenger }}</span>
               <strong class="social-link__name">Telegram</strong>
             </div>
-            <span class="social-link__arrow">↗</span>
           </a>
         </div>
       </div>

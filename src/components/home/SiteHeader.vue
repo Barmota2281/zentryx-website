@@ -1,15 +1,12 @@
 <script setup>
 import { ref } from 'vue';
+import { useLanguage } from '../../i18n';
 
 const isMobileMenuOpen = ref(false);
-
-const navItems = [
-  { href: '#competencies', label: 'Компетенции' },
-  { href: '#projects', label: 'Проекты' },
-  { href: '#process', label: 'Этапы' },
-  { href: '#testimonials', label: 'Отзывы' },
-  { href: '#faq', label: 'FAQ' },
-  { href: '#contact', label: 'Контакты' }
+const { locale, content, setLocale } = useLanguage();
+const languageOptions = [
+  { code: 'ru', label: 'RU' },
+  { code: 'kk', label: 'KZ' }
 ];
 
 const closeMobileMenu = () => {
@@ -25,32 +22,46 @@ const closeMobileMenu = () => {
         <span class="brand__name">ZENTRYX</span>
       </RouterLink>
 
-      <nav class="nav" aria-label="Основная навигация">
-        <a v-for="item in navItems" :key="item.href" :href="item.href">
-          {{ item.label }}
-        </a>
+      <nav class="nav" :aria-label="content().nav.main">
+        <a href="#competencies">{{ content().nav.competencies }}</a>
+        <a href="#projects">{{ content().nav.projects }}</a>
+        <a href="#process">{{ content().nav.process }}</a>
+        <a href="#testimonials">{{ content().nav.testimonials }}</a>
+        <a href="#faq">{{ content().nav.faq }}</a>
+        <a href="#contact">{{ content().nav.contact }}</a>
       </nav>
+
+      <div class="language-switch" role="group" :aria-label="content().nav.language">
+        <button
+          v-for="language in languageOptions"
+          :key="language.code"
+          type="button"
+          :class="{ 'language-switch__button--active': locale === language.code }"
+          :aria-pressed="locale === language.code"
+          @click="setLocale(language.code)"
+        >
+          {{ language.label }}
+        </button>
+      </div>
 
       <button
         type="button"
         class="menu-toggle"
         :aria-expanded="isMobileMenuOpen"
-        aria-label="Открыть меню навигации"
+        :aria-label="content().nav.menu"
         @click="isMobileMenuOpen = !isMobileMenuOpen"
       >
         <span>{{ isMobileMenuOpen ? '✕' : '☰' }}</span>
       </button>
     </div>
 
-    <nav v-if="isMobileMenuOpen" class="mobile-nav" aria-label="Мобильная навигация">
-      <a
-        v-for="item in navItems"
-        :key="item.href"
-        :href="item.href"
-        @click="closeMobileMenu"
-      >
-        {{ item.label }}
-      </a>
+    <nav v-if="isMobileMenuOpen" class="mobile-nav" :aria-label="content().nav.mobile">
+      <a href="#competencies" @click="closeMobileMenu">{{ content().nav.competencies }}</a>
+      <a href="#projects" @click="closeMobileMenu">{{ content().nav.projects }}</a>
+      <a href="#process" @click="closeMobileMenu">{{ content().nav.process }}</a>
+      <a href="#testimonials" @click="closeMobileMenu">{{ content().nav.testimonials }}</a>
+      <a href="#faq" @click="closeMobileMenu">{{ content().nav.faq }}</a>
+      <a href="#contact" @click="closeMobileMenu">{{ content().nav.contact }}</a>
     </nav>
   </header>
 </template>
@@ -113,6 +124,58 @@ const closeMobileMenu = () => {
   color: var(--text);
 }
 
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid rgb(157 107 255 / 22%);
+  border-radius: 999px;
+  background: rgb(16 14 23 / 88%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 4%);
+}
+
+.language-switch button {
+  display: inline-flex;
+  min-width: 42px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font: 600 0.7rem var(--mono), sans-serif;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.language-switch .language-switch__button--active {
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: #fff;
+  box-shadow: 0 2px 10px rgb(124 58 237 / 32%), inset 0 1px rgb(255 255 255 / 18%);
+}
+
+.language-switch .language-switch__button--active::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  content: '';
+}
+
+.language-switch button:not(.language-switch__button--active):hover {
+  background: rgb(157 107 255 / 10%);
+  color: var(--text);
+}
+
+.language-switch button:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
 .menu-toggle {
   display: none;
   background: var(--surface);
@@ -138,6 +201,11 @@ const closeMobileMenu = () => {
 
   .menu-toggle {
     display: inline-flex;
+  }
+
+  .header__inner > .language-switch {
+    margin-left: auto;
+    margin-right: 10px;
   }
 
   .mobile-nav {

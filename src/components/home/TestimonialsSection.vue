@@ -1,7 +1,11 @@
 <script setup>
+import { computed } from 'vue';
+import { useLanguage } from '../../i18n';
+
+const { locale, content } = useLanguage();
 const testimonials = [
   {
-    id: 'fitness-automation',
+    id: 'bosstangym',
     index: '01',
     quote:
       'Раньше администраторы вели абонементы в нескольких таблицах и регулярно путались с продлениями. Команда быстро вникла в наши процессы, собрала десктоп-приложение на C# и обучила персонал. Оформление клиента теперь занимает несколько секунд.',
@@ -31,18 +35,31 @@ const testimonials = [
     tag: 'Web-платформа'
   }
 ];
+
+const localizedTestimonials = computed(() =>
+  testimonials.map((item, index) => ({
+    ...item,
+    ...content().testimonials.items[index],
+    tag: locale.value === 'kk'
+      ? ['Desktop және Backend', 'Web', 'Web-платформа'][index]
+      : item.tag,
+    projectTitle: locale.value === 'kk'
+      ? ['Фитнес-клубты автоматтандыру жүйесі', 'Ozonekz', 'HexlyKz'][index]
+      : item.projectTitle
+  }))
+);
 </script>
 
 <template>
   <section id="testimonials" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="mono-label">04 / ОТЗЫВЫ</span>
-        <h2 class="section-title">Обратная связь клиентов</h2>
+        <span class="mono-label">04 / {{ content().sectionLabels.testimonials }}</span>
+        <h2 class="section-title">{{ content().testimonials.heading }}</h2>
       </div>
 
       <div class="reviews-grid">
-        <article v-for="item in testimonials" :key="item.id" class="review-card">
+        <article v-for="item in localizedTestimonials" :key="item.id" class="review-card">
           <div class="review-card__top">
             <span class="review-card__num">{{ item.index }} // {{ item.tag }}</span>
             <span class="review-card__mark" aria-hidden="true">“</span>
@@ -59,7 +76,7 @@ const testimonials = [
             </div>
 
             <RouterLink :to="`/projects/${item.id}`" class="review-card__link">
-              Проект: {{ item.projectTitle }}
+              {{ content().testimonials.project }}: {{ item.projectTitle }}
             </RouterLink>
           </footer>
         </article>
