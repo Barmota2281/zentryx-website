@@ -59,7 +59,7 @@ const testimonials = [
             </div>
 
             <RouterLink :to="`/projects/${item.id}`" class="review-card__link">
-              Проект: {{ item.projectTitle }} →
+              Проект: {{ item.projectTitle }}
             </RouterLink>
           </footer>
         </article>

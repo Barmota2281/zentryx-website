@@ -111,7 +111,7 @@ const activeHeroCase = computed(() => heroCases[activeHeroTab.value]);
 
           <div class="hero-panel__footer">
             <RouterLink :to="`/projects/${activeHeroCase.slug}`" class="hero-panel__link">
-              Открыть проект и скриншоты →
+              Открыть проект и скриншоты
             </RouterLink>
           </div>
         </div>
