@@ -1,44 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue';
 
-const activeHeroTab = ref('fitness-automation');
-
-const heroCases = {
-  'fitness-automation': {
-    slug: 'fitness-automation',
-    tabLabel: '01 CRM / C#',
-    windowTitle: 'case://fitness-automation',
-    category: 'Desktop & Backend · C# / .NET',
-    title: 'Система автоматизации фитнес-клуба',
-    metrics: [
-      { label: 'Оформление клиента', value: 'секунды' },
-      { label: 'Ошибки в кассе', value: 'исключены' }
-    ],
-    modules: [
-      { name: 'База клиентов и поиск', status: 'WPF / SQL' },
-      { name: 'Контроль абонементов', status: 'Роли доступа' },
-      { name: 'Учёт продаж и аналитика', status: 'REST API' }
-    ]
-  },
-  ozonekz: {
-    slug: 'ozonekz',
-    tabLabel: '02 WEB / VUE',
-    windowTitle: 'case://ozonekz.kz',
-    category: 'Коммерческий сайт · Vue 3',
-    title: 'Ozonekz — сервис озонирования',
-    metrics: [
-      { label: 'Мобильный трафик', value: 'адаптивно' },
-      { label: 'Обработка заявок', value: 'в 1 клик' }
-    ],
-    modules: [
-      { name: 'Калькулятор стоимости', status: 'Интерактив' },
-      { name: 'Блок снятия возражений', status: 'UX-структура' },
-      { name: 'Точки входа в мессенджеры', status: 'TG / WA' }
-    ]
-  }
-};
-
-const activeHeroCase = computed(() => heroCases[activeHeroTab.value]);
 </script>
 
 <template>
@@ -58,64 +19,6 @@ const activeHeroCase = computed(() => heroCases[activeHeroTab.value]);
           <a href="#contact" class="btn btn--ghost">Написать нам</a>
         </div>
       </div>
-
-      <aside class="hero-panel" aria-label="Ключевые проекты">
-        <div class="hero-panel__bar">
-          <span class="hero-panel__path">{{ activeHeroCase.windowTitle }}</span>
-          <div class="hero-panel__tabs" role="tablist" aria-label="Выбор проекта для превью">
-            <button
-              v-for="item in Object.values(heroCases)"
-              :key="item.slug"
-              type="button"
-              role="tab"
-              :aria-selected="activeHeroTab === item.slug"
-              :class="[
-                'hero-panel__tab',
-                { 'hero-panel__tab--active': activeHeroTab === item.slug }
-              ]"
-              @click="activeHeroTab = item.slug"
-            >
-              {{ item.tabLabel }}
-            </button>
-          </div>
-        </div>
-
-        <div class="hero-panel__body">
-          <span class="hero-panel__cat">{{ activeHeroCase.category }}</span>
-          <h2 class="hero-panel__title">{{ activeHeroCase.title }}</h2>
-
-          <div class="hero-panel__metrics">
-            <div
-              v-for="metric in activeHeroCase.metrics"
-              :key="metric.label"
-              class="hero-metric"
-            >
-              <span class="hero-metric__label">{{ metric.label }}</span>
-              <strong class="hero-metric__value">{{ metric.value }}</strong>
-            </div>
-          </div>
-
-          <div class="hero-panel__modules">
-            <div
-              v-for="mod in activeHeroCase.modules"
-              :key="mod.name"
-              class="hero-module"
-            >
-              <span class="hero-module__name">
-                <span class="hero-module__dot" aria-hidden="true"></span>
-                {{ mod.name }}
-              </span>
-              <span class="hero-module__status">{{ mod.status }}</span>
-            </div>
-          </div>
-
-          <div class="hero-panel__footer">
-            <RouterLink :to="`/projects/${activeHeroCase.slug}`" class="hero-panel__link">
-              Открыть проект и скриншоты
-            </RouterLink>
-          </div>
-        </div>
-      </aside>
     </div>
   </section>
 </template>
