@@ -9,6 +9,20 @@ const project = computed(() =>
     projects.find((item) => item.slug === route.params.slug)
 );
 
+const projectIndex = computed(() =>
+    projects.findIndex((item) => item.slug === project.value?.slug)
+);
+
+const previousProject = computed(() =>
+    projectIndex.value > 0 ? projects[projectIndex.value - 1] : null
+);
+
+const nextProject = computed(() =>
+    projectIndex.value >= 0 && projectIndex.value < projects.length - 1
+        ? projects[projectIndex.value + 1]
+        : null
+);
+
 const activeIndex = ref(0);
 const isLightboxOpen = ref(false);
 
@@ -116,19 +130,75 @@ onUnmounted(() => {
         </div>
       </section>
 
-      <!-- Технический разбор -->
-      <section class="case-grid">
-        <div class="case-block">
-          <span class="mono-label">01 // ЗАДАЧА</span>
-          <p>{{ project.task }}</p>
+      <!-- Технический разбор (пунктирная карта маршрута к результату) -->
+      <section class="case-map" aria-label="Маршрут проекта: задача, реализация, результат">
+        <div class="case-map__header">
+          <span class="mono-label">ROUTE MAP // ОТ ЗАДАЧИ К РЕЗУЛЬТАТУ</span>
+          <span class="case-map__coords">01 · 02 · X</span>
         </div>
-        <div class="case-block">
-          <span class="mono-label">02 // РЕАЛИЗАЦИЯ</span>
-          <p>{{ project.architecture }}</p>
+
+        <!-- Пунктирная линия маршрута на десктопе -->
+        <div class="case-map__track" aria-hidden="true">
+          <svg
+            class="case-map__svg"
+            viewBox="0 0 900 64"
+            fill="none"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M 145 36 C 235 8, 355 58, 450 32 C 545 8, 665 56, 755 32"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-dasharray="7 7"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <span class="case-map__pin case-map__pin--start" title="Старт">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+            </svg>
+          </span>
+
+          <span class="case-map__pin case-map__pin--mid" title="Этап реализации">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 3 21 12 12 21 3 12 12 3" />
+            </svg>
+          </span>
+
+          <span class="case-map__pin case-map__pin--x" title="Результат">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <path d="M5 5l14 14" />
+              <path d="M19 5L5 19" />
+            </svg>
+          </span>
         </div>
-        <div class="case-block">
-          <span class="mono-label">03 // РЕЗУЛЬТАТ</span>
-          <p>{{ project.outcome }}</p>
+
+        <div class="case-grid">
+          <div class="case-block">
+            <div class="case-block__head">
+              <span class="mono-label">01 // ЗАДАЧА</span>
+              <span class="case-block__mark">СТАРТ</span>
+            </div>
+            <p>{{ project.task }}</p>
+          </div>
+
+          <div class="case-block">
+            <div class="case-block__head">
+              <span class="mono-label">02 // РЕАЛИЗАЦИЯ</span>
+              <span class="case-block__mark">МАРШРУТ</span>
+            </div>
+            <p>{{ project.architecture }}</p>
+          </div>
+
+          <div class="case-block case-block--treasure">
+            <div class="case-block__head">
+              <span class="mono-label">03 // РЕЗУЛЬТАТ</span>
+              <span class="case-block__mark case-block__mark--x">✕ ЦЕЛЬ</span>
+            </div>
+            <p>{{ project.outcome }}</p>
+          </div>
         </div>
       </section>
 
@@ -147,6 +217,28 @@ onUnmounted(() => {
           </a>
         </div>
       </section>
+
+      <nav class="project-pagination" aria-label="Навигация по проектам">
+        <RouterLink
+          v-if="previousProject"
+          :to="`/projects/${previousProject.slug}`"
+          class="project-pagination__link project-pagination__link--previous"
+        >
+          <span class="project-pagination__direction">← Предыдущий проект</span>
+          <span class="project-pagination__title">{{ previousProject.title }}</span>
+        </RouterLink>
+        <span v-else class="project-pagination__spacer" aria-hidden="true"></span>
+
+        <RouterLink
+          v-if="nextProject"
+          :to="`/projects/${nextProject.slug}`"
+          class="project-pagination__link project-pagination__link--next"
+        >
+          <span class="project-pagination__direction">Следующий проект →</span>
+          <span class="project-pagination__title">{{ nextProject.title }}</span>
+        </RouterLink>
+        <span v-else class="project-pagination__spacer" aria-hidden="true"></span>
+      </nav>
     </main>
 
     <!-- Если slug не найден -->
@@ -347,25 +439,164 @@ onUnmounted(() => {
   object-fit: cover;
 }
 
-/* Case Grid */
+/* Case Map (Пунктирная карта маршрута) */
+.case-map {
+  position: relative;
+  margin-bottom: 48px;
+  padding: 26px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  background-color: #0C0A12;
+  background-image: radial-gradient(rgba(157, 107, 255, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.case-map__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.case-map__coords {
+  font-family: var(--mono), serif;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+
+.case-map__track {
+  position: relative;
+  height: 64px;
+  margin-bottom: 14px;
+}
+
+.case-map__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  color: var(--border-strong);
+}
+
+.case-map__pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  border: 1px dashed var(--accent-light);
+  color: var(--accent-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 4px #0C0A12;
+}
+
+.case-map__pin--start {
+  left: 16.1%;
+  top: 56.25%;
+}
+
+.case-map__pin--mid {
+  left: 50%;
+  top: 50%;
+}
+
+.case-map__pin--x {
+  left: 83.9%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  background: var(--accent);
+  border: 1px solid var(--accent-light);
+  color: #FFFFFF;
+}
+
 .case-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  margin-bottom: 48px;
 }
 
 .case-block {
+  position: relative;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px dashed var(--border-strong);
   border-radius: 8px;
-  padding: 24px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.case-block--treasure {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.1) 0%, var(--surface) 100%);
+}
+
+.case-block__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.case-block__mark {
+  font-family: var(--mono), serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  border: 1px dashed var(--border-strong);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.case-block__mark--x {
+  color: #FFFFFF;
+  background: var(--accent);
+  border-style: solid;
+  border-color: var(--accent-light);
 }
 
 .case-block p {
   margin: 12px 0 0;
   font-size: 0.94rem;
   color: var(--text);
+}
+
+@media (max-width: 860px) {
+  .case-map {
+    padding: 20px;
+  }
+
+  .case-map__track {
+    display: none;
+  }
+
+  .case-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-left: 22px;
+    border-left: 2px dashed var(--border-strong);
+  }
+
+  .case-block::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 24px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--surface-elevated);
+    border: 2px solid var(--accent-light);
+  }
+
+  .case-block--treasure::before {
+    background: var(--accent);
+    border-color: #FFFFFF;
+  }
 }
 
 /* CTA */
@@ -395,6 +626,51 @@ onUnmounted(() => {
 .detail-cta__buttons {
   display: flex;
   gap: 12px;
+}
+
+.project-pagination {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.project-pagination__link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.project-pagination__link:hover {
+  border-color: var(--accent-light);
+  background: var(--surface-elevated);
+}
+
+.project-pagination__link--next {
+  text-align: right;
+}
+
+.project-pagination__direction {
+  color: var(--accent-light);
+  font-family: var(--mono), serif;
+  font-size: 0.76rem;
+}
+
+.project-pagination__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.project-pagination__spacer {
+  min-width: 0;
 }
 
 .btn {
@@ -478,5 +754,15 @@ onUnmounted(() => {
 .not-found {
   padding: 100px 24px;
   text-align: center;
+}
+
+@media (max-width: 560px) {
+  .project-pagination {
+    grid-template-columns: 1fr;
+  }
+
+  .project-pagination__link--next {
+    text-align: left;
+  }
 }
 </style>

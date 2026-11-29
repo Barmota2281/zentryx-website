@@ -52,7 +52,6 @@
 
 .section {
   padding: 80px 0;
-  border-bottom: 1px solid var(--border);
   scroll-margin-top: 72px;
 }
 
