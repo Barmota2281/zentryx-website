@@ -64,7 +64,7 @@ const toggleItem = (id) => {
             Ключевые детали по срокам, оплате и передаче прав. Если вашего вопроса нет в списке —
             напишите напрямую.
           </p>
-          <a href="#contact" class="btn btn--ghost">Задать вопрос →</a>
+          <a href="#contact" class="btn btn--ghost">Задать вопрос</a>
         </div>
 
         <div class="faq-list">
