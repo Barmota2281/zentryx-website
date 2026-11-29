@@ -1,3 +1,14 @@
+<script setup>
+import { trackEvent } from '../../utils/analytics';
+
+const onMessengerClick = (platform, location) => {
+  trackEvent('contact_click', {
+    messenger: platform, // 'telegram' или 'whatsapp'
+    placement: location  // 'home_contact' или 'project_detail'
+  });
+};
+</script>
+
 <template>
   <section id="contact" class="section">
     <div class="container">
@@ -17,6 +28,7 @@
             target="_blank"
             rel="noopener"
             class="social-link social-link--accent"
+            @click="onMessengerClick('whatsapp', 'home_contact')"
           >
             <div>
               <span class="social-link__label">Мессенджер</span>
@@ -30,6 +42,7 @@
             target="_blank"
             rel="noopener"
             class="social-link"
+            @click="onMessengerClick('telegram', 'home_contact')"
           >
             <div>
               <span class="social-link__label">Мессенджер</span>
