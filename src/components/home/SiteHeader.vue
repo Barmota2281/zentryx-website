@@ -18,7 +18,12 @@ const closeMobileMenu = () => {
   <header class="header">
     <div class="container header__inner">
       <RouterLink to="/" class="brand">
-        <span class="brand__square"></span>
+        <svg class="brand__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <path d="M16 10H35V20H10V16L16 10Z" fill="#9D6BFF" />
+          <path d="M38 10H54V21L36 39H23L38 24V10Z" fill="#7C3AED" />
+          <path d="M28 25H41L26 40V54H10V43L28 25Z" fill="#7C3AED" />
+          <path d="M29 44H54V48L48 54H29V44Z" fill="#6D28D9" />
+        </svg>
         <span class="brand__name">ZENTRYX</span>
       </RouterLink>
 
@@ -101,11 +106,10 @@ const closeMobileMenu = () => {
   font-size: 0.95rem;
 }
 
-.brand__square {
-  width: 12px;
-  height: 12px;
-  background-color: var(--accent);
-  display: inline-block;
+.brand__logo {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
 }
 
 .nav {
