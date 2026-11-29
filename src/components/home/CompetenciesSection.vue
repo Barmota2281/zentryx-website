@@ -7,7 +7,7 @@ const competencies = [
     desc: 'SPA-приложения, корпоративные сайты, порталы и посадочные страницы с чистой архитектурой и адаптивной вёрсткой.',
     timeline: 'от 5 дней',
     price: 'от 120 000 ₸',
-    stack: ['Vue 3', 'Vue Router', 'JavaScript / TS', 'REST API']
+    stack: ['Vue 3', 'React', 'JavaScript / TS', 'REST API']
   },
   {
     code: '02',
