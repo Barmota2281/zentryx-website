@@ -3,7 +3,6 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import HeroSection from '../components/HeroSection.vue'
 import ServicesSection from '../components/ServicesSection.vue'
 import ProjectsSection from '../components/ProjectsSection.vue'
-import ReviewsSection from '../components/ReviewsSection.vue'
 import ContactSection from '../components/ContactSection.vue'
 
 const mainRef = ref(null)
