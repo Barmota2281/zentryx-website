@@ -1,12 +1,20 @@
-﻿import { createApp } from "vue";
-import App from "./App.vue";
-import router from "./router.js";
-import { initAnalytics } from "../public/analytics.js";
-import "./assets/main.css";
+import { ViteSSG } from 'vite-ssg'
+import '@fontsource/unbounded/600.css'
+import '@fontsource/golos-text/400.css'
+import '@fontsource/golos-text/600.css'
+import './styles/global.css'
+import App from './App.vue'
+import { routes } from './router.js'
 
-const app = createApp(App);
-
-app.use(router);
-initAnalytics(router);
-
-app.mount("#app");
+export const createApp = ViteSSG(App, {
+  routes,
+  scrollBehavior(to, from, saved) {
+    if (saved) return saved
+    if (to.hash) {
+      // учитываем высоту липкой шапки (на телефоне она в два ряда)
+      const header = document.querySelector('.top')
+      return { el: to.hash, top: (header?.offsetHeight ?? 72) + 12, behavior: 'smooth' }
+    }
+    if (to.path !== from.path) return { top: 0 }
+  },
+})
