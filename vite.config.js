@@ -7,5 +7,11 @@ export default defineConfig({
     apply: 'serve'
   },
   plugins: [vue(), vueDevTools()],
-  base: '/'
+  base: '/',
+  ssgOptions: {
+    // Пререндерим обе языковые версии и страницу 404:
+    // dist/index.html, dist/kz.html, dist/404.html
+    includedRoutes: () => ['/', '/kz', '/404'],
+    formatting: 'none',
+  },
 });

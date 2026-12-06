@@ -1,5 +1,5 @@
 <script setup>
-import { trackEvent } from '../../utils/analytics';
+import { trackEvent } from '../../../public/analytics.js';
 import { useLanguage } from '../../i18n';
 
 const { content } = useLanguage();
