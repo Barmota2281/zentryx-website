@@ -17,7 +17,7 @@ let timerId = null
 onMounted(() => {
   timerId = window.setInterval(() => {
     activeIndex.value = (activeIndex.value + 1) % phrases.value.length
-  }, 3000)
+  }, 3500)
 })
 
 onUnmounted(() => {
@@ -31,8 +31,8 @@ onUnmounted(() => {
   <section class="band hero" aria-labelledby="h1">
     <div class="wrap">
       <h1 id="h1">
-        {{ prefix }}
-        <Transition name="phrase" mode="out-in">
+        <span class="prefix">{{ prefix }}</span>
+        <Transition name="hero-phrase" mode="out-in">
           <span :key="currentPhrase" class="phrase">{{ currentPhrase }}</span>
         </Transition>
       </h1>
@@ -61,34 +61,57 @@ onUnmounted(() => {
 <style scoped>
 .hero { background: var(--vi); color: #fff; padding-bottom: 0; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 48px; align-items: end; }
-h1 { grid-column: 1 / -1; font-size: clamp(24px, 7vw, 54px); max-width: 20ch; line-height: 1.06; }
-.phrase { display: inline; color: #FFC23D; }
-.phrase-enter-active,
-.phrase-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+
+h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(24px, 4.4vw, 48px);
+  max-width: 100%;
+  line-height: 1.12;
 }
-.phrase-enter-from {
+
+.prefix {
+  display: block;
+}
+
+.phrase {
+  display: block;
+  min-height: 2.3em;
+  color: #FFC23D;
+  white-space: pre-line;
+}
+
+.hero-phrase-enter-active,
+.hero-phrase-leave-active {
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.hero-phrase-enter-from {
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(16px);
 }
-.phrase-leave-to {
+
+.hero-phrase-leave-to {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-16px);
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .phrase-enter-active,
-  .phrase-leave-active {
+  .hero-phrase-enter-active,
+  .hero-phrase-leave-active {
     transition: none;
   }
 }
+
 .lead { color: #dcd0ff; margin: 0 0 26px; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; }
 .facts { list-style: none; padding: 0; margin: 34px 0 clamp(40px, 6vw, 72px); display: grid; gap: 10px; }
 .facts li { display: flex; gap: 12px; align-items: flex-start; color: #f1ecff; font-size: 16px; }
 .facts svg { flex: none; margin-top: 3px; }
 .hero-tail { height: 56px; background: var(--bg); }
+
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; }
+  h1 { font-size: clamp(20px, 5.8vw, 34px); }
   .facts { margin-bottom: 28px; }
   .hero-tail { height: 40px; }
 }
