@@ -1,8 +1,10 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useLocale } from '../i18n'
+import {getChannels} from "../config/contacts.js";
 
 const { t } = useLocale()
+const channels = getChannels()
 const footerRef = ref(null)
 const progress = ref(1)
 
@@ -54,7 +56,6 @@ onUnmounted(() => {
     >
       <div class="footer__top">
         <h2 class="footer__title">
-          <span class="footer__badge" aria-hidden="true">Z</span>
           <span>Давайте<br />работать вместе</span>
         </h2>
       </div>
@@ -66,10 +67,9 @@ onUnmounted(() => {
       </div>
 
       <div class="footer__pills">
-        <a class="pill" href="mailto:hello@zentryx.kz">hello@zentryx.kz</a>
-        <a class="pill" href="https://t.me/zentryx" target="_blank" rel="noopener">
-          Telegram
-        </a>
+          <a class="pill" v-for="c in channels" :key="c.key" :href="c.href" :target="c.key === 'em' ? undefined : '_blank'" :rel="c.key === 'em' ? undefined : 'noopener'">
+            <span>{{ c.name }}</span>
+          </a>
       </div>
 
       <div class="footer__bottom">
@@ -80,8 +80,6 @@ onUnmounted(() => {
         <div class="footer__socials">
           <span class="meta-label">Ссылки</span>
           <div class="social-links">
-            <a href="https://github.com/Barmota2281" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://t.me/zentryx" target="_blank" rel="noopener">Telegram</a>
             <a href="#projects">{{ t?.hero?.primary ?? 'Работы' }}</a>
           </div>
         </div>
@@ -114,7 +112,7 @@ onUnmounted(() => {
   align-items: flex-start;
   gap: clamp(16px, 2.5vw, 28px);
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--display), sans-serif;
   font-size: clamp(36px, 6.5vw, 84px);
   font-weight: 500;
   line-height: 1.02;

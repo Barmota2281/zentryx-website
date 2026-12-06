@@ -4,9 +4,9 @@
 // whatsapp: номер только цифрами, например 77011234567
 // email:    адрес почты
 export const CONTACTS = {
-  telegram: '',
-  whatsapp: '',
-  email: '',
+  telegram: 'adlet',
+  whatsapp: '+77011234567',
+  email: 'adlet@adlet.kz',
 }
 
 const formatPhone = (d) =>

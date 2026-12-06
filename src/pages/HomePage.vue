@@ -81,7 +81,7 @@ onUnmounted(() => {
   display: block;
   width: 100%;
   height: 100%;
-  fill: var(--bg);
+  fill: var(--vi);
 }
 
 @media (max-width: 860px) {
