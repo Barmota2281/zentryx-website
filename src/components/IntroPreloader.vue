@@ -135,12 +135,12 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: clamp(12px, 1.6vw, 18px);
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--display), sans-serif;
   font-size: clamp(30px, 5.5vw, 58px);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--ink);
   animation: preloader-fade-in 0.3s ease both;
   transition:
     opacity 0.35s ease,
