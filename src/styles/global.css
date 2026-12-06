@@ -29,6 +29,12 @@ body {
   font: 17px/1.6 var(--font);
   overflow-x: clip;
 }
+main {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+}
+
 h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; margin: 0; }
 h2 { font-size: clamp(26px, 3.2vw, 38px); }
 h3 { font-size: 19px; line-height: 1.3; }

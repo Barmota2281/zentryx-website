@@ -1,83 +1,94 @@
 <script setup>
-import { computed } from 'vue'
-import { useHead } from '@unhead/vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import HeroSection from '../components/HeroSection.vue'
 import ServicesSection from '../components/ServicesSection.vue'
 import ProjectsSection from '../components/ProjectsSection.vue'
+import ReviewsSection from '../components/ReviewsSection.vue'
 import ContactSection from '../components/ContactSection.vue'
-import { useLocale, LOCALE_PATH, SITE_URL } from '../i18n'
 
-const { t, lang } = useLocale()
-const url = computed(() => SITE_URL + (lang.value === 'kk' ? LOCALE_PATH.kk : '/'))
-const ogImage = `${SITE_URL}/og-cover.png`
+const mainRef = ref(null)
+const curveScale = ref(1)
+let rafId = null
 
-// Структурированные данные: компания, услуги с ценами, FAQ — на языке страницы
-const jsonLd = computed(() =>
-  JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'ProfessionalService',
-        '@id': `${SITE_URL}/#org`,
-        name: 'Zentryx',
-        url: url.value,
-        image: ogImage,
-        description: t.value.meta.description,
-        areaServed: 'KZ',
-        knowsLanguage: ['ru', 'kk'],
-        makesOffer: t.value.services.items.map((s) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: s.title, description: s.text },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            minPrice: Number(s.price.replace(/\D/g, '')),
-            priceCurrency: 'KZT',
-          },
-        })),
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: t.value.faq.items.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-    ],
-  }),
-)
+function updateCurve() {
+  rafId = null
+  const el = mainRef.value
+  if (!el) return
+  const vh = window.innerHeight
+  const bottom = el.getBoundingClientRect().bottom
+  const progress = Math.min(1, Math.max(0, (vh - bottom) / vh))
+  curveScale.value = 1 - progress
+}
 
-useHead({
-  htmlAttrs: { lang },
-  title: () => t.value.meta.title,
-  meta: [
-    { name: 'description', content: () => t.value.meta.description },
-    { property: 'og:type', content: 'website' },
-    { property: 'og:site_name', content: 'Zentryx' },
-    { property: 'og:url', content: url },
-    { property: 'og:title', content: () => t.value.meta.title },
-    { property: 'og:description', content: () => t.value.meta.ogDescription },
-    { property: 'og:image', content: ogImage },
-    { property: 'og:image:width', content: '1200' },
-    { property: 'og:image:height', content: '630' },
-    { property: 'og:locale', content: () => t.value.meta.ogLocale },
-    { name: 'twitter:card', content: 'summary_large_image' },
-  ],
-  link: [
-    { rel: 'canonical', href: url },
-    { rel: 'alternate', hreflang: 'ru', href: `${SITE_URL}/` },
-    { rel: 'alternate', hreflang: 'kk', href: `${SITE_URL}${LOCALE_PATH.kk}` },
-    { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/` },
-  ],
-  script: [{ type: 'application/ld+json', innerHTML: jsonLd }],
+function onScroll() {
+  if (rafId === null) rafId = window.requestAnimationFrame(updateCurve)
+}
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    curveScale.value = 0
+    return
+  }
+  updateCurve()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+  if (rafId !== null) window.cancelAnimationFrame(rafId)
 })
 </script>
 
 <template>
-  <main id="main" tabindex="-1">
+  <main id="main" ref="mainRef" class="page-main" tabindex="-1">
     <HeroSection />
     <ServicesSection />
     <ProjectsSection />
+    <ReviewsSection />
     <ContactSection />
+
+    <div
+        class="main-curve"
+        :style="{ transform: `scaleY(${curveScale})` }"
+        aria-hidden="true"
+    >
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 Q720,120 0,0 Z" />
+      </svg>
+    </div>
   </main>
 </template>
+
+<style scoped>
+.page-main {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+}
+
+.main-curve {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: clamp(64px, 10vw, 120px);
+  transform-origin: top center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.main-curve svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--bg);
+}
+
+@media (max-width: 860px) {
+  .main-curve {
+    display: none;
+  }
+}
+</style>
