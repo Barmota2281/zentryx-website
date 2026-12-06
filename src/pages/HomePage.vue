@@ -4,7 +4,6 @@ import { useHead } from '@unhead/vue'
 import HeroSection from '../components/HeroSection.vue'
 import ServicesSection from '../components/ServicesSection.vue'
 import ProjectsSection from '../components/ProjectsSection.vue'
-import ReviewsSection from '../components/ReviewsSection.vue'
 import ContactSection from '../components/ContactSection.vue'
 import { useLocale, LOCALE_PATH, SITE_URL } from '../i18n'
 
@@ -79,7 +78,6 @@ useHead({
     <HeroSection />
     <ServicesSection />
     <ProjectsSection />
-    <ReviewsSection />
     <ContactSection />
   </main>
 </template>
