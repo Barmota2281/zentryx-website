@@ -166,16 +166,10 @@ onBeforeUnmount(() => {
   left: 0;
   width: 100%;
   height: clamp(64px, 10vw, 120px);
-  fill: var(--vi);
-  transform: scaleY(1);
-  transform-origin: top center;
-  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  fill: var(--bg);
   pointer-events: none;
 }
 
-.preloader.is-leaving .preloader__curve {
-  transform: scaleY(0);
-}
 
 @keyframes preloader-fade-in {
   from {
