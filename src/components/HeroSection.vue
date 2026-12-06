@@ -1,14 +1,41 @@
 <script setup>
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import HeroArt from './HeroArt.vue'
 import { useLocale } from '../i18n'
+import { heroPhrases } from '../i18n/ru'
 
 const { t } = useLocale()
+
+const phrases = computed(() => t.value?.hero?.phrases ?? t.hero?.phrases ?? heroPhrases)
+const prefix = computed(() => t.value?.hero?.titlePrefix ?? t.hero?.titlePrefix ?? 'Мы делаем')
+
+const activeIndex = ref(0)
+const currentPhrase = computed(() => phrases.value[activeIndex.value % phrases.value.length])
+
+let timerId = null
+
+onMounted(() => {
+  timerId = window.setInterval(() => {
+    activeIndex.value = (activeIndex.value + 1) % phrases.value.length
+  }, 3000)
+})
+
+onUnmounted(() => {
+  if (timerId !== null) {
+    window.clearInterval(timerId)
+  }
+})
 </script>
 
 <template>
   <section class="band hero" aria-labelledby="h1">
     <div class="wrap">
-      <h1 id="h1">{{ t.hero.title }}</h1>
+      <h1 id="h1">
+        {{ prefix }}
+        <Transition name="phrase" mode="out-in">
+          <span :key="currentPhrase" class="phrase">{{ currentPhrase }}</span>
+        </Transition>
+      </h1>
       <div>
         <p class="lead">{{ t.hero.lead }}</p>
         <div class="acts">
@@ -35,6 +62,25 @@ const { t } = useLocale()
 .hero { background: var(--vi); color: #fff; padding-bottom: 0; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 48px; align-items: end; }
 h1 { grid-column: 1 / -1; font-size: clamp(24px, 7vw, 54px); max-width: 20ch; line-height: 1.06; }
+.phrase { display: inline; color: #FFC23D; }
+.phrase-enter-active,
+.phrase-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.phrase-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.phrase-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .phrase-enter-active,
+  .phrase-leave-active {
+    transition: none;
+  }
+}
 .lead { color: #dcd0ff; margin: 0 0 26px; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; }
 .facts { list-style: none; padding: 0; margin: 34px 0 clamp(40px, 6vw, 72px); display: grid; gap: 10px; }
