@@ -55,7 +55,6 @@ onUnmounted(() => {
       <HeroArt :label="t.hero.artLabel" />
     </div>
   </section>
-  <div class="hero-tail" aria-hidden="true"></div>
 </template>
 
 <style scoped>

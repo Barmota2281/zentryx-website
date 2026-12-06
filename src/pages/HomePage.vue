@@ -44,9 +44,8 @@ onUnmounted(() => {
 <template>
   <main id="main" ref="mainRef" class="page-main" tabindex="-1">
     <HeroSection />
-    <ServicesSection />
     <ProjectsSection />
-    <ReviewsSection />
+    <ServicesSection />
     <ContactSection />
 
     <div
