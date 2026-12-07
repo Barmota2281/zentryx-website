@@ -100,7 +100,8 @@ h1 {
 
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; }
-  h1 { font-size: clamp(20px, 5.8vw, 34px); }
+  h1 { font-size: clamp(26px, 6.8vw, 36px); }
+  .lead { font-size: clamp(15px, 4vw, 17px); }
   .facts { margin-bottom: 28px; }
   .hero-tail { height: 40px; }
 }
