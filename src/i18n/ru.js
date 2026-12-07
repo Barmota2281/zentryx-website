@@ -19,12 +19,14 @@ export default {
   nav: {
     label: 'Разделы',
     footerLabel: 'Разделы в подвале',
+    menu: 'Меню',
+    openMenu: 'Открыть меню',
+    closeMenu: 'Закрыть меню',
+    heading: 'Навигация',
+    socials: 'Контакты',
     items: [
-      { id: 'services', label: 'Услуги' },
       { id: 'projects', label: 'Проекты' },
-      { id: 'process', label: 'Этапы' },
-      { id: 'reviews', label: 'Отзывы' },
-      { id: 'faq', label: 'Вопросы' },
+      { id: 'services', label: 'Услуги' },
       { id: 'contact', label: 'Контакты' },
     ],
   },

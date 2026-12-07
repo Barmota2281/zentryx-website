@@ -1,8 +1,11 @@
 <script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import LogoMark from './LogoMark.vue'
 import SectionLink from './SectionLink.vue'
 import { useLocale, LOCALE_PATH } from '../i18n'
+
+const emit = defineEmits(['open-menu', 'hidden-change'])
 
 const route = useRoute()
 const { t, lang, to } = useLocale()
@@ -10,51 +13,153 @@ const langs = [
   { code: 'ru', label: 'RU', hreflang: 'ru' },
   { code: 'kk', label: 'KZ', hreflang: 'kk' },
 ]
+
+const headerRef = ref(null)
+let observer = null
+
+onMounted(() => {
+  const el = headerRef.value
+  if (!el || typeof IntersectionObserver === 'undefined') return
+
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      emit('hidden-change', !entry.isIntersecting)
+    },
+    { threshold: 0.1 },
+  )
+  observer.observe(el)
+})
+
+onUnmounted(() => {
+  if (observer) observer.disconnect()
+})
 </script>
 
 <template>
-  <header class="top">
+  <header ref="headerRef" class="top">
     <div class="wrap">
       <SectionLink class="logo" :to="to('main')" :aria-label="t.logoLabel">
         <LogoMark />Zentryx
       </SectionLink>
 
-      <nav class="nav" :aria-label="t.nav.label">
-        <SectionLink v-for="item in t.nav.items" :key="item.id" :to="to(item.id)">{{ item.label }}</SectionLink>
-      </nav>
+      <div class="actions">
+        <div class="lang" role="group" :aria-label="t.langLabel">
+          <RouterLink
+            v-for="l in langs"
+            :key="l.code"
+            :to="{ path: LOCALE_PATH[l.code], hash: route.hash }"
+            :hreflang="l.hreflang"
+            :class="{ on: lang === l.code }"
+          >{{ l.label }}</RouterLink>
+        </div>
 
-      <div class="lang" role="group" :aria-label="t.langLabel">
-        <RouterLink
-          v-for="l in langs"
-          :key="l.code"
-          :to="{ path: LOCALE_PATH[l.code], hash: route.hash }"
-          :hreflang="l.hreflang"
-          :class="{ on: lang === l.code }"
-        >{{ l.label }}</RouterLink>
+        <SectionLink class="btn btn-am cta" :to="to('contact')">{{ t.cta }}</SectionLink>
       </div>
 
-      <SectionLink class="btn btn-am cta" :to="to('contact')">{{ t.cta }}</SectionLink>
+      <button
+        type="button"
+        class="menu-trigger"
+        :aria-label="t.nav.openMenu"
+        @click="$emit('open-menu')"
+      >
+        <span class="menu-trigger__dot" aria-hidden="true" />
+        <span>{{ t.nav.menu }}</span>
+      </button>
     </div>
   </header>
 </template>
 
 <style scoped>
-.top { position: sticky; top: 0; z-index: 20; background: var(--vi); color: #fff; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
-.top .wrap { display: flex; align-items: center; gap: 20px; padding: 12px max(5vw, 16px); flex-wrap: wrap; }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 17px var(--display); letter-spacing: 0.02em; }
-.nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-.nav a { flex: none; text-decoration: none; padding: 10px 12px; border-radius: 10px; font-size: 15px; color: #e4daff; }
-.nav a:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
-.lang { display: flex; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 10px; padding: 3px; }
-.lang a { min-width: 40px; min-height: 36px; display: grid; place-items: center; border-radius: 7px; font-weight: 600; font-size: 14px; color: #e4daff; text-decoration: none; }
-.lang a.on { background: #fff; color: var(--vi); }
-.cta { min-height: 42px; padding: 0 16px; font-size: 15px; }
-@media (max-width: 900px) {
-  .nav { order: 5; width: 100%; margin: 0; }
-  .cta { margin-left: auto; }
+.top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 18px max(5vw, 16px);
+  background: transparent;
+  color: #fff;
 }
-@media (max-width: 420px) {
-  .cta { display: none; }
-  .lang { margin-left: auto; }
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font: 600 17px var(--display);
+  letter-spacing: 0.02em;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.lang {
+  display: flex;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.lang a {
+  min-width: 40px;
+  min-height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #e4daff;
+  text-decoration: none;
+}
+
+.lang a.on {
+  background: #fff;
+  color: var(--vi);
+}
+
+.cta {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.menu-trigger {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font: 600 16px/1 var(--font);
+  cursor: pointer;
+}
+
+.menu-trigger__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--am);
+}
+
+@media (max-width: 720px) {
+  .actions {
+    display: none;
+  }
+
+  .menu-trigger {
+    display: inline-flex;
+  }
 }
 </style>

@@ -22,7 +22,7 @@ useHead({
 </template>
 
 <style scoped>
-.nf { min-height: 70vh; display: grid; place-items: center; text-align: center; background: var(--vi); color: #fff; padding: 64px max(5vw, 16px); }
+.nf { min-height: 70vh; display: grid; place-items: center; text-align: center; background: var(--vi); color: #fff; padding: 108px max(5vw, 16px) 64px; }
 h1 { font-size: clamp(28px, 5vw, 44px); margin-bottom: 12px; }
 p { color: #dcd0ff; margin-bottom: 28px; }
 </style>

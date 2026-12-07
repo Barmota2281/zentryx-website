@@ -97,7 +97,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background: #141122;
+  background: var(--bg);
   color: #fff;
   padding: clamp(64px, 10vw, 120px) 0 32px;
   overflow: hidden;

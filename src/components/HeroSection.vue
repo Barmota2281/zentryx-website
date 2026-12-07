@@ -58,7 +58,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.hero { background: var(--vi); color: #fff; padding-bottom: 0; }
+.hero { background: var(--vi); color: #fff; padding-top: clamp(96px, 11vw, 136px); padding-bottom: 0; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 48px; align-items: end; }
 
 h1 {

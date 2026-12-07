@@ -19,12 +19,14 @@ export default {
   nav: {
     label: 'Бөлімдер',
     footerLabel: 'Төменгі мәзір',
+    menu: 'Мәзір',
+    openMenu: 'Мәзірді ашу',
+    closeMenu: 'Мәзірді жабу',
+    heading: 'Навигация',
+    socials: 'Байланыс',
     items: [
-      { id: 'services', label: 'Қызметтер' },
       { id: 'projects', label: 'Жобалар' },
-      { id: 'process', label: 'Кезеңдер' },
-      { id: 'reviews', label: 'Пікірлер' },
-      { id: 'faq', label: 'Сұрақтар' },
+      { id: 'services', label: 'Қызметтер' },
       { id: 'contact', label: 'Байланыс' },
     ],
   },
