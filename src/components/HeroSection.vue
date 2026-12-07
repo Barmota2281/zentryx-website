@@ -2,12 +2,11 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import HeroArt from './HeroArt.vue'
 import { useLocale } from '../i18n'
-import { heroPhrases } from '../i18n/ru'
 
 const { t } = useLocale()
 
-const phrases = computed(() => t.value?.hero?.phrases ?? t.hero?.phrases ?? heroPhrases)
-const prefix = computed(() => t.value?.hero?.titlePrefix ?? t.hero?.titlePrefix ?? 'Мы делаем')
+const phrases = computed(() => t.value?.hero?.phrases ?? t.value.hero?.phrases ?? ['сайты, которые\nприводят клиентов'])
+const prefix = computed(() => t.value?.hero?.titlePrefix ?? t.value.hero?.titlePrefix ?? 'Мы делаем')
 
 const activeIndex = ref(0)
 const currentPhrase = computed(() => phrases.value[activeIndex.value % phrases.value.length])
