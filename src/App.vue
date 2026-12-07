@@ -1,6 +1,6 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import IntroPreloader from './components/IntroPreloader.vue'
@@ -11,34 +11,65 @@ import { useLocale } from './i18n'
 
 const { t } = useLocale()
 const route = useRoute()
+const router = useRouter()
 const menuOpen = ref(false)
 const headerHidden = ref(false)
 
 let lenis = null
 let rafId = null
 
+function clearHash() {
+  if (route.hash) {
+    router.replace({ path: route.path, query: route.query, hash: '' })
+  } else if (window.location.hash) {
+    window.history.replaceState(
+      window.history.state,
+      '',
+      window.location.pathname + window.location.search,
+    )
+  }
+}
+
 function scrollToHash(hash) {
-  if (!lenis || !hash) return
+  if (!hash) return
   const target = document.querySelector(hash)
   if (!target) return
   const header = document.querySelector('.top')
   const offset = -((header?.offsetHeight ?? 72) + 12)
-  lenis.scrollTo(target, { offset })
+  if (lenis) {
+    lenis.scrollTo(target, { offset })
+  } else {
+    const top = target.getBoundingClientRect().top + window.scrollY + offset
+    window.scrollTo({ top, behavior: 'auto' })
+  }
+  clearHash()
+}
+
+function onHashChange() {
+  if (window.location.hash) {
+    scrollToHash(window.location.hash)
+  }
 }
 
 onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  window.addEventListener('hashchange', onHashChange)
 
-  lenis = new Lenis({
-    duration: 1.15,
-    smoothWheel: true,
-  })
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+    })
 
-  const raf = (time) => {
-    lenis.raf(time)
+    const raf = (time) => {
+      lenis.raf(time)
+      rafId = window.requestAnimationFrame(raf)
+    }
     rafId = window.requestAnimationFrame(raf)
   }
-  rafId = window.requestAnimationFrame(raf)
+
+  if (route.hash) {
+    nextTick(() => scrollToHash(route.hash))
+  }
 })
 
 watch(menuOpen, (isOpen) => {
@@ -50,17 +81,17 @@ watch(menuOpen, (isOpen) => {
 watch(
   () => route.fullPath,
   async (newPath, oldPath) => {
-    if (!lenis) return
     await nextTick()
     if (route.hash) {
       scrollToHash(route.hash)
-    } else if (newPath.split('#')[0] !== oldPath?.split('#')[0]) {
+    } else if (lenis && newPath.split('#')[0] !== oldPath?.split('#')[0]) {
       lenis.scrollTo(0, { immediate: true })
     }
   },
 )
 
 onBeforeUnmount(() => {
+  window.removeEventListener('hashchange', onHashChange)
   if (rafId !== null) window.cancelAnimationFrame(rafId)
   lenis?.destroy()
   lenis = null

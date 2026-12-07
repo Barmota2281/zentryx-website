@@ -143,7 +143,7 @@ onUnmounted(() => {
             <RouterLink
               v-for="l in langs"
               :key="l.code"
-              :to="{ path: LOCALE_PATH[l.code], hash: route.hash }"
+              :to="LOCALE_PATH[l.code]"
               :hreflang="l.hreflang"
               :class="{ on: lang === l.code }"
               @click="close"
