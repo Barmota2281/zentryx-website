@@ -50,6 +50,11 @@ onUnmounted(() => {
 <template>
   <footer ref="footerRef" class="footer">
     <div
+      class="footer__curtain-shadow"
+      :style="{ opacity: 1 - progress }"
+      aria-hidden="true"
+    />
+    <div
         class="footer__inner wrap"
         :style="{
         transform: `translate3d(0, ${(1 - progress) * -64}px, 0)`,
@@ -121,7 +126,23 @@ onUnmounted(() => {
   overflow: hidden;
 }
 
+.footer__curtain-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.85) 0%,
+    rgb(0 0 0 / 0.55) 45%,
+    rgb(0 0 0 / 0.25) 100%
+  );
+  will-change: opacity;
+}
+
 .footer__inner {
+  position: relative;
+  z-index: 2;
   width: 100%;
   will-change: transform, opacity;
 }

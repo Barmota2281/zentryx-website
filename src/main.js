@@ -10,6 +10,9 @@ export const createApp = ViteSSG(App, {
   routes,
   scrollBehavior(to, from, saved) {
     if (saved) return saved
+    if (typeof document !== 'undefined' && document.documentElement.classList.contains('lenis')) {
+      return false
+    }
     if (to.hash) {
       // учитываем высоту липкой шапки (на телефоне она в два ряда)
       const header = document.querySelector('.top')

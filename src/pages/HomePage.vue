@@ -64,6 +64,7 @@ onUnmounted(() => {
   position: relative;
   z-index: 2;
   background: var(--bg);
+  box-shadow: 0 28px 64px rgb(0 0 0 / 0.45);
 }
 
 .main-curve {
@@ -82,5 +83,6 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   fill: var(--vi);
+  filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.45));
 }
 </style>
