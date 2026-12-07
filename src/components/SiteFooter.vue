@@ -50,11 +50,6 @@ onUnmounted(() => {
 <template>
   <footer ref="footerRef" class="footer">
     <div
-      class="footer__curtain-shadow"
-      :style="{ opacity: 1 - progress }"
-      aria-hidden="true"
-    />
-    <div
         class="footer__inner wrap"
         :style="{
         transform: `translate3d(0, ${(1 - progress) * -64}px, 0)`,
@@ -63,14 +58,14 @@ onUnmounted(() => {
     >
       <div class="footer__top">
         <h2 class="footer__title">
-          <span>{{ t.footer.title }}</span>
+          <span>Давайте<br />работать вместе</span>
         </h2>
       </div>
 
       <div class="footer__divider">
         <div class="footer__circle-wrap">
           <CircleButton :to="to('contact')" variant="accent" size="xl">
-            <span class="footer__cta">{{ t.footer.cta }}</span>
+            Обсудить<br />проект
           </CircleButton>
         </div>
       </div>
@@ -90,11 +85,11 @@ onUnmounted(() => {
 
       <div class="footer__bottom">
         <div class="footer__meta">
-          <span class="meta-label">{{ t.footer.locationLabel }}</span>
-          <span>{{ t.footer.locationValue }} · © {{ new Date().getFullYear() }} Zentryx</span>
+          <span class="meta-label">Локация</span>
+          <span>Алматы, Казахстан · © {{ new Date().getFullYear() }} Zentryx</span>
         </div>
         <div class="footer__socials">
-          <span class="meta-label">{{ t.footer.linksLabel }}</span>
+          <span class="meta-label">Ссылки</span>
           <div class="social-links">
             <SectionLink
               v-for="item in t.nav.items"
@@ -115,34 +110,17 @@ onUnmounted(() => {
   position: sticky;
   bottom: 0;
   z-index: 1;
-  min-height: 100svh;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   background: var(--bg);
-  color: #fff;
+  color: var(--ink);
   padding: clamp(72px, 10vw, 120px) max(5vw, 16px) 32px;
   overflow: hidden;
 }
 
-.footer__curtain-shadow {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgb(0 0 0 / 0.85) 0%,
-    rgb(0 0 0 / 0.55) 45%,
-    rgb(0 0 0 / 0.25) 100%
-  );
-  will-change: opacity;
-}
-
 .footer__inner {
-  position: relative;
-  z-index: 2;
   width: 100%;
   will-change: transform, opacity;
 }
@@ -154,11 +132,6 @@ onUnmounted(() => {
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.02em;
-  white-space: pre-line;
-}
-
-.footer__cta {
-  white-space: pre-line;
 }
 
 .footer__divider {
@@ -189,7 +162,7 @@ onUnmounted(() => {
   padding: 16px 28px;
   border-radius: 999px;
   border: 1px solid rgb(255 255 255 / 0.22);
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
   font-size: 16px;
   transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
@@ -209,7 +182,7 @@ onUnmounted(() => {
   padding-top: 24px;
   border-top: 1px solid rgb(255 255 255 / 0.1);
   font-size: 14px;
-  color: rgb(255 255 255 / 0.78);
+  color: var(--ink);
 }
 
 .meta-label {
@@ -218,7 +191,7 @@ onUnmounted(() => {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgb(255 255 255 / 0.45);
+  color: var(--ink);
 }
 
 .social-links {
@@ -228,7 +201,7 @@ onUnmounted(() => {
 }
 
 .social-links a {
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
 }
 
