@@ -117,7 +117,7 @@ onUnmounted(() => {
         <path d="M100,0 L100,1000 Q-100,500 100,0 Z" />
       </svg>
 
-      <div class="drawer__inner">
+      <div class="drawer__inner" data-lenis-prevent>
         <div class="drawer__head">
           <p class="drawer__label">{{ t.nav.heading }}</p>
         </div>
@@ -284,7 +284,14 @@ onUnmounted(() => {
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(88px, 12vh, 124px) clamp(28px, 5vw, 56px) clamp(28px, 4vh, 44px);
+  overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.drawer__inner::-webkit-scrollbar {
+  display: none;
 }
 
 .drawer__head {

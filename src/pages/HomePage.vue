@@ -64,7 +64,6 @@ onUnmounted(() => {
   position: relative;
   z-index: 2;
   background: var(--bg);
-  box-shadow: 0 28px 64px rgb(0 0 0 / 0.45);
 }
 
 .main-curve {
@@ -72,7 +71,8 @@ onUnmounted(() => {
   top: 100%;
   left: 0;
   width: 100%;
-  height: clamp(48px, 10vw, 120px);
+  padding-bottom: 80px;
+  overflow: hidden;
   transform-origin: top center;
   pointer-events: none;
   will-change: transform;
@@ -81,8 +81,8 @@ onUnmounted(() => {
 .main-curve svg {
   display: block;
   width: 100%;
-  height: 100%;
+  height: clamp(48px, 10vw, 120px);
   fill: var(--vi);
-  filter: drop-shadow(0 24px 36px rgb(0 0 0 / 0.45));
+  filter: drop-shadow(0 20px 28px rgb(0 0 0 / 0.45));
 }
 </style>
