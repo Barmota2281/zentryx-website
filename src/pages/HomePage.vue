@@ -71,7 +71,7 @@ onUnmounted(() => {
   top: 100%;
   left: 0;
   width: 100%;
-  height: clamp(64px, 10vw, 120px);
+  height: clamp(48px, 10vw, 120px);
   transform-origin: top center;
   pointer-events: none;
   will-change: transform;
@@ -82,11 +82,5 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   fill: var(--vi);
-}
-
-@media (max-width: 860px) {
-  .main-curve {
-    display: none;
-  }
 }
 </style>

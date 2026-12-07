@@ -1,9 +1,11 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import CircleButton from './CircleButton.vue'
+import SectionLink from './SectionLink.vue'
 import { useLocale } from '../i18n'
-import {getChannels} from "../config/contacts.js";
+import { getChannels } from '../config/contacts.js'
 
-const { t } = useLocale()
+const { t, to } = useLocale()
 const channels = getChannels()
 const footerRef = ref(null)
 const progress = ref(1)
@@ -61,15 +63,24 @@ onUnmounted(() => {
       </div>
 
       <div class="footer__divider">
-        <a class="footer__circle" href="#contact">
-          Обсудить<br />проект
-        </a>
+        <div class="footer__circle-wrap">
+          <CircleButton :to="to('contact')" variant="accent" size="xl">
+            Обсудить<br />проект
+          </CircleButton>
+        </div>
       </div>
 
       <div class="footer__pills">
-          <a class="pill" v-for="c in channels" :key="c.key" :href="c.href" :target="c.key === 'em' ? undefined : '_blank'" :rel="c.key === 'em' ? undefined : 'noopener'">
-            <span>{{ c.name }}</span>
-          </a>
+        <a
+          v-for="c in channels"
+          :key="c.key"
+          class="pill"
+          :href="c.href"
+          :target="c.key === 'em' ? undefined : '_blank'"
+          :rel="c.key === 'em' ? undefined : 'noopener'"
+        >
+          <span>{{ c.name }}</span>
+        </a>
       </div>
 
       <div class="footer__bottom">
@@ -80,7 +91,13 @@ onUnmounted(() => {
         <div class="footer__socials">
           <span class="meta-label">Ссылки</span>
           <div class="social-links">
-            <a href="#projects">{{ t?.hero?.primary ?? 'Работы' }}</a>
+            <SectionLink
+              v-for="item in t.nav.items"
+              :key="item.id"
+              :to="to(item.id)"
+            >
+              {{ item.label }}
+            </SectionLink>
           </div>
         </div>
       </div>
@@ -94,88 +111,56 @@ onUnmounted(() => {
   bottom: 0;
   z-index: 1;
   min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   background: var(--bg);
   color: #fff;
-  padding: clamp(64px, 10vw, 120px) 0 32px;
+  padding: clamp(72px, 10vw, 120px) max(5vw, 16px) 32px;
   overflow: hidden;
 }
 
 .footer__inner {
+  width: 100%;
   will-change: transform, opacity;
 }
 
 .footer__title {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(16px, 2.5vw, 28px);
   margin: 0;
   font-family: var(--display), sans-serif;
-  font-size: clamp(36px, 6.5vw, 84px);
+  font-size: clamp(28px, 6.5vw, 84px);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.02em;
-}
-
-.footer__badge {
-  display: grid;
-  place-items: center;
-  width: clamp(48px, 6vw, 76px);
-  height: clamp(48px, 6vw, 76px);
-  border-radius: 50%;
-  background: var(--vi);
-  color: var(--am);
-  font-size: clamp(22px, 3vw, 36px);
-  flex: none;
-  margin-top: 0.08em;
 }
 
 .footer__divider {
   position: relative;
   height: 1px;
   background: rgb(255 255 255 / 0.18);
-  margin: clamp(56px, 8vw, 96px) 0 clamp(40px, 6vw, 64px);
+  margin: clamp(64px, 9vw, 96px) 0 clamp(56px, 8vw, 72px);
 }
 
-.footer__circle {
+.footer__circle-wrap {
   position: absolute;
-  right: clamp(24px, 8vw, 120px);
+  right: clamp(16px, 6vw, 96px);
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(132px, 14vw, 176px);
-  height: clamp(132px, 14vw, 176px);
-  border-radius: 50%;
-  background: var(--vi);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 1.25;
-  text-decoration: none;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, color 0.25s ease;
-}
-
-.footer__circle:hover {
-  background: var(--am);
-  color: #141122;
-  transform: translateY(-50%) scale(1.06);
 }
 
 .footer__pills {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: clamp(56px, 8vw, 96px);
+  margin-bottom: clamp(48px, 8vw, 96px);
 }
 
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 18px 30px;
+  min-height: 48px;
+  padding: 16px 28px;
   border-radius: 999px;
   border: 1px solid rgb(255 255 255 / 0.22);
   color: #fff;
@@ -193,6 +178,7 @@ onUnmounted(() => {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 24px;
   padding-top: 24px;
   border-top: 1px solid rgb(255 255 255 / 0.1);
@@ -211,7 +197,8 @@ onUnmounted(() => {
 
 .social-links {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 12px 20px;
 }
 
 .social-links a {
@@ -223,19 +210,51 @@ onUnmounted(() => {
   color: var(--am);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 720px) {
   .footer {
-    position: static;
+    padding-bottom: 20px;
   }
-  .footer__inner {
-    transform: none !important;
-    opacity: 1 !important;
+
+  .footer__title {
+    font-size: clamp(26px, 7.5vw, 40px);
   }
-  .footer__circle {
-    right: 16px;
-    width: 116px;
-    height: 116px;
-    font-size: 14px;
+
+  .footer__divider {
+    margin: 68px 0 64px;
+  }
+
+  .footer__circle-wrap {
+    right: 0;
+  }
+
+  .footer__pills {
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .pill {
+    padding: 12px 20px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer__pills {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .pill {
+    justify-content: center;
+    width: 100%;
   }
 }
 </style>

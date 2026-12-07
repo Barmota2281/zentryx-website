@@ -16,7 +16,7 @@ const props = defineProps({
   size: {
     type: String,
     default: 'lg',
-    validator: (v) => ['md', 'lg'].includes(v),
+    validator: (v) => ['md', 'lg', 'xl'].includes(v),
   },
 })
 
@@ -68,6 +68,16 @@ const linkAttrs = computed(() => {
   height: clamp(4em, 5.5vw, 5em);
 }
 
+.circle-btn--xl {
+  width: clamp(132px, 14vw, 176px);
+  height: clamp(132px, 14vw, 176px);
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+}
+
 .circle-btn--md {
   width: clamp(3em, 4.125vw, 3.75em);
   height: clamp(3em, 4.125vw, 3.75em);
@@ -100,6 +110,13 @@ const linkAttrs = computed(() => {
   .circle-btn--lg {
     width: 56px;
     height: 56px;
+  }
+
+  .circle-btn--xl {
+    width: 112px;
+    height: 112px;
+    padding: 10px;
+    font-size: 14px;
   }
 }
 </style>
