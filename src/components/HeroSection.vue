@@ -39,18 +39,9 @@ onUnmounted(() => {
       <div>
         <p class="lead">{{ t.hero.lead }}</p>
         <div class="acts">
-          <a class="btn btn-am" href="#projects">{{ t.hero.primary }}</a>
-          <a class="btn btn-ghost" href="#contact">{{ t.hero.secondary }}</a>
+          <a class="btn btn-am" href="#contact">{{ t.hero.primary }}</a>
+          <a class="btn btn-ghost" href="#projects">{{ t.hero.secondary }}</a>
         </div>
-        <ul class="facts">
-          <li v-for="fact in t.hero.facts" :key="fact">
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-              <circle cx="10" cy="10" r="10" fill="#FFC23D" />
-              <path d="M5.5 10.5l3 3 6-7" stroke="#1B1400" stroke-width="2" fill="none" />
-            </svg>
-            <span>{{ fact }}</span>
-          </li>
-        </ul>
       </div>
       <HeroArt :label="t.hero.artLabel" />
     </div>
@@ -59,7 +50,7 @@ onUnmounted(() => {
 
 <style scoped>
 .hero { background: var(--vi); color: #fff; padding-top: clamp(96px, 11vw, 136px); padding-bottom: 0; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 48px; align-items: end; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 48px; }
 
 h1 {
   grid-column: 1 / -1;
