@@ -6,6 +6,7 @@ import { brief, restoreDraft, saveDraft } from '../composables/useBrief'
 
 const { t } = useLocale()
 const channels = getChannels()
+const sendChannels = channels.filter((c) => c.key !== 'ig')
 const hasChannel = (key) => channels.some((c) => c.key === key)
 
 const status = reactive({ text: '', kind: '' })
@@ -35,7 +36,7 @@ const hrefs = computed(() => {
   const text = encodeURIComponent(message.value)
   const subject = encodeURIComponent(t.value.contact.msg.subject)
   return Object.fromEntries(
-    channels.map((c) => [c.key, c.key === 'em' ? `${c.href}?subject=${subject}&body=${text}` : `${c.href}?text=${text}`]),
+    sendChannels.map((c) => [c.key, c.key === 'em' ? `${c.href}?subject=${subject}&body=${text}` : `${c.href}?text=${text}`]),
   )
 })
 
@@ -127,7 +128,7 @@ onMounted(restoreDraft)
           </label>
           <div class="send">
             <a
-              v-for="(c, i) in channels"
+              v-for="(c, i) in sendChannels"
               :key="c.key"
               :class="['btn', i === 0 ? 'btn-am' : 'btn-ghost']"
               :href="hrefs[c.key]"
@@ -135,7 +136,7 @@ onMounted(restoreDraft)
               :rel="c.key === 'em' ? undefined : 'noopener'"
               @click="onSend($event, c)"
             >{{ t.contact.send[c.key] }}</a>
-            <button :class="['btn', channels.length ? 'btn-ghost' : 'btn-am']" type="button" @click="onCopy">{{ t.contact.send.copy }}</button>
+            <button :class="['btn', sendChannels.length ? 'btn-ghost' : 'btn-am']" type="button" @click="onCopy">{{ t.contact.send.copy }}</button>
           </div>
           <p :class="['msg', status.kind]" role="status" aria-live="polite">{{ status.text }}</p>
         </form>
