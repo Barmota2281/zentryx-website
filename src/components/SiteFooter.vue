@@ -9,6 +9,7 @@ const { t, to } = useLocale()
 const channels = getChannels()
 const footerRef = ref(null)
 const progress = ref(1)
+const scrollProgress = ref(1)
 
 let rafId = null
 
@@ -21,6 +22,9 @@ function updateParallax() {
   const vh = window.innerHeight
   const bottom = mainEl.getBoundingClientRect().bottom
   progress.value = Math.min(1, Math.max(0, (vh - bottom) / vh))
+
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh)
+  scrollProgress.value = Math.min(1, Math.max(0, window.scrollY / maxScroll))
 }
 
 function onScroll() {
@@ -33,6 +37,7 @@ onMounted(() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduced) {
     progress.value = 1
+    scrollProgress.value = 1
     return
   }
   updateParallax()
@@ -63,7 +68,7 @@ onUnmounted(() => {
       </div>
 
       <div class="footer__divider">
-        <div class="footer__circle-wrap" :style="{ '--p': progress }">
+        <div class="footer__circle-wrap" :style="{ '--p': scrollProgress }">
           <CircleButton :to="to('contact')" variant="accent" size="xl">
             Обсудить<br />проект
           </CircleButton>
