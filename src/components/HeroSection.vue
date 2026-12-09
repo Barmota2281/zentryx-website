@@ -16,7 +16,7 @@ let timerId = null
 onMounted(() => {
   timerId = window.setInterval(() => {
     activeIndex.value = (activeIndex.value + 1) % phrases.value.length
-  }, 3500)
+  }, 5000)
 })
 
 onUnmounted(() => {

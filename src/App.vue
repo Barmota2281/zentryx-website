@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
 
 <template>
   <IntroPreloader />
-  <a class="skip btn btn-am" href="#main">{{ t.skip }}</a>
+  <a class="skip btn btn-am" href="#projects">{{ t.skip }}</a>
   <SiteHeader
     @open-menu="menuOpen = true"
     @hidden-change="headerHidden = $event"
