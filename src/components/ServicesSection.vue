@@ -1,9 +1,11 @@
 <script setup>
+import { ref } from 'vue'
 import ServiceIcon from './ServiceIcon.vue'
 import { useLocale } from '../i18n'
 import { pickDirection } from '../composables/useBrief'
 
 const { t } = useLocale()
+const awake = ref(null)
 const num = (i) => String(i + 1).padStart(2, '0')
 </script>
 
@@ -16,11 +18,19 @@ const num = (i) => String(i + 1).padStart(2, '0')
       </header>
 
       <div class="list">
-        <article v-for="(s, i) in t.services.items" :key="s.id" class="row">
+        <article
+          v-for="(s, i) in t.services.items"
+          :key="s.id"
+          class="row"
+          @pointerenter="awake = s.id"
+          @pointerleave="awake = null"
+          @focusin="awake = s.id"
+          @focusout="awake = null"
+        >
           <div class="main">
             <div class="head">
               <span class="idx" aria-hidden="true">{{ num(i) }}</span>
-              <span class="ico"><ServiceIcon :id="s.id" /></span>
+              <span class="ico"><ServiceIcon :id="s.id" :awake="awake === s.id" /></span>
             </div>
             <h3>{{ s.title }}</h3>
             <p class="text">{{ s.text }}</p>

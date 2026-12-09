@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useLocale } from '../i18n'
 import { getChannels } from '../config/contacts'
 import { brief, restoreDraft, saveDraft } from '../composables/useBrief'
+import { crystal } from '../composables/useCrystal'
 
 const { t } = useLocale()
 const channels = getChannels()
@@ -71,6 +72,7 @@ function onSend(event, channel) {
   if (!validate()) return event.preventDefault()
   status.text = t.value.contact.msg.opened.replace('{c}', channel.name)
   status.kind = 'ok'
+  crystal.build = 4
 }
 
 async function onCopy() {
@@ -80,6 +82,7 @@ async function onCopy() {
     status.text = t.value.contact.msg.copied
     status.kind = 'ok'
     copied.value = true
+    crystal.build = 4
     window.clearTimeout(copyTimer)
     copyTimer = window.setTimeout(() => (copied.value = false), 2000)
   } catch {
@@ -102,6 +105,8 @@ watch(
   },
 )
 watch(() => ({ ...brief }), saveDraft)
+// кристалл достраивается вместе с шагами заявки
+watch(step, (value) => (crystal.build = value + 1), { immediate: true })
 watch(t, () => {
   status.text = ''
   copied.value = false
