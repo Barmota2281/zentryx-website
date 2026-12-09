@@ -11,7 +11,6 @@ const props = defineProps({
 
 const GREETINGS = [
   'Привет',
-  'Сәлем',
   'Hello',
   'Hallo',
   'Bonjour',
@@ -19,12 +18,13 @@ const GREETINGS = [
   'Ciao',
   'Olá',
   'こんにちは',
+  'Сәлем',
 ]
 
-const FIRST_WORD_DELAY = 900
-const STEP_DELAY = 160
-const LAST_WORD_DELAY = 320
-const EXIT_DURATION = 850
+const FIRST_WORD_DELAY = 1000
+const STEP_DELAY = 180
+const LAST_WORD_DELAY = 360
+const EXIT_DURATION = 1200
 const SESSION_KEY = 'zentryx_intro_shown'
 
 const visible = ref(true)
