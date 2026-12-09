@@ -63,7 +63,7 @@ onUnmounted(() => {
       </div>
 
       <div class="footer__divider">
-        <div class="footer__circle-wrap">
+        <div class="footer__circle-wrap" :style="{ '--p': progress }">
           <CircleButton :to="to('contact')" variant="accent" size="xl">
             Обсудить<br />проект
           </CircleButton>
@@ -142,10 +142,13 @@ onUnmounted(() => {
 }
 
 .footer__circle-wrap {
+  --edge: clamp(16px, 6vw, 96px);
+  --p: 1;
   position: absolute;
-  right: clamp(16px, 6vw, 96px);
+  left: calc(var(--edge) + var(--p) * (100% - 2 * var(--edge)));
   top: 50%;
-  transform: translateY(-50%);
+  transform: translate3d(calc(var(--p) * -100%), -50%, 0);
+  will-change: left, transform;
 }
 
 .footer__pills {
@@ -223,7 +226,7 @@ onUnmounted(() => {
   }
 
   .footer__circle-wrap {
-    right: 0;
+    --edge: 0px;
   }
 
   .footer__pills {
