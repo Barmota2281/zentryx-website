@@ -63,14 +63,14 @@ onUnmounted(() => {
     >
       <div class="footer__top">
         <h2 class="footer__title">
-          <span>Давайте<br />работать вместе</span>
+          <span>{{ t.footer.title }}</span>
         </h2>
       </div>
 
       <div class="footer__divider">
         <div class="footer__circle-wrap" :style="{ '--p': scrollProgress }">
           <CircleButton :to="to('contact')" variant="accent" size="xl">
-            Обсудить<br />проект
+            <span class="footer__cta">{{ t.footer.cta }}</span>
           </CircleButton>
         </div>
       </div>
@@ -90,11 +90,11 @@ onUnmounted(() => {
 
       <div class="footer__bottom">
         <div class="footer__meta">
-          <span class="meta-label">Локация</span>
-          <span>Алматы, Казахстан · © {{ new Date().getFullYear() }} Zentryx</span>
+          <span class="meta-label">{{ t.footer.locationLabel }}</span>
+          <span>{{ t.footer.locationValue }} · © {{ new Date().getFullYear() }} Zentryx</span>
         </div>
         <div class="footer__socials">
-          <span class="meta-label">Ссылки</span>
+          <span class="meta-label">{{ t.footer.linksLabel }}</span>
           <div class="social-links">
             <SectionLink
               v-for="item in t.nav.items"
@@ -137,6 +137,11 @@ onUnmounted(() => {
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+
+.footer__cta {
+  white-space: pre-line;
 }
 
 .footer__divider {
