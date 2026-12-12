@@ -147,7 +147,7 @@ onUnmounted(() => {
 .footer__divider {
   position: relative;
   height: 1px;
-  background: rgb(255 255 255 / 0.18);
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
   margin: clamp(64px, 9vw, 96px) 0 clamp(56px, 8vw, 72px);
 }
 
@@ -167,6 +167,21 @@ onUnmounted(() => {
   gap: 14px;
   margin-bottom: clamp(48px, 8vw, 96px);
 }
+.social-links a {
+  color: var(--ink);
+}
+
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--vi2);
+}
+
+.pill:hover,
+.pill:focus-visible {
+  background: var(--vi);
+  border-color: var(--vi);
+  color: #fff;
+}
 
 .pill {
   display: inline-flex;
@@ -174,7 +189,7 @@ onUnmounted(() => {
   min-height: 48px;
   padding: 16px 28px;
   border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.22);
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
   color: var(--ink);
   text-decoration: none;
   font-size: 16px;
@@ -193,9 +208,9 @@ onUnmounted(() => {
   align-items: flex-end;
   gap: 24px;
   padding-top: 24px;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
+  border-top: 1px solid var(--line);
+  color: var(--mut);
   font-size: 14px;
-  color: var(--ink);
 }
 
 .meta-label {
