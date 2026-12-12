@@ -16,7 +16,7 @@ const { t } = useLocale()
 </template>
 
 <style scoped>
-.marquee { overflow: hidden; padding: 18px 0; border-block: 1.5px solid var(--ink); background: var(--bg); }
+.marquee { overflow: hidden; padding: 18px 0; background: var(--bg); }
 .marquee__track { display: flex; width: max-content; animation: marquee 50s linear infinite; }
 .marquee__group { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
 .marquee__item {
