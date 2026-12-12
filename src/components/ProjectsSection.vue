@@ -2,6 +2,7 @@
 import { reactive } from 'vue'
 import ProjectCover from './ProjectCover.vue'
 import { useLocale } from '../i18n'
+import RevealTitle from './RevealTitle.vue'
 
 const { t } = useLocale()
 const openCases = reactive({})
@@ -14,7 +15,7 @@ function toggleCase(id) {
 <template>
   <section class="band" id="projects" aria-labelledby="h-pr">
     <div class="wrap">
-      <h2 id="h-pr">{{ t.projects.title }}</h2>
+      <RevealTitle id="h-pr">{{ t.projects.title }}</RevealTitle>
       <p class="lead">{{ t.projects.lead }}</p>
       <div>
         <article v-for="p in t.projects.items" :id="`case-${p.id}`" :key="p.id" class="case">

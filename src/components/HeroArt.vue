@@ -1,10 +1,17 @@
 <script setup>
+import { useInView } from '../composables/useInView'
+import { usePointerParallax } from '../composables/usePointerParallax'
+import LeadToast from './LeadToast.vue'
+
 defineProps({ label: { type: String, required: true } })
+
+const { el: art, inView } = useInView(0.2)
+usePointerParallax(art, inView) // сцена слегка следует за курсором; уберите строку, чтобы отключить
 </script>
 
 <!-- Три продукта команды в одной сцене: десктоп-система, лендинг на телефоне и low-poly кристалл (3D). -->
 <template>
-  <div class="art" role="img" :aria-label="label">
+  <div ref="art" class="art" role="img" :aria-label="label">
     <svg class="scene" viewBox="0 0 600 430" aria-hidden="true">
       <rect x="0" y="40" width="440" height="300" rx="14" fill="#fff" />
       <rect x="0" y="40" width="440" height="34" rx="14" fill="#E9E3FA" />
@@ -60,6 +67,7 @@ defineProps({ label: { type: String, required: true } })
       <polygon points="102,38 86,96 60,130" fill="#2E1478" />
       <polygon points="60,0 74,30 60,48 46,30" fill="#FFC23D" opacity=".9" />
     </svg>
+    <LeadToast :active="inView" />
   </div>
 </template>
 
@@ -71,6 +79,8 @@ defineProps({ label: { type: String, required: true } })
   filter: drop-shadow(0 14px 18px rgb(10 4 30 / 0.35));
   animation: float 6s ease-in-out infinite;
 }
+.scene { translate: calc(var(--px, 0) * -10px) calc(var(--py, 0) * -6px); transition: translate 0.35s ease-out; }
+.gem { translate: calc(var(--px, 0) * 16px) calc(var(--py, 0) * 10px); transition: translate 0.35s ease-out; }
 @keyframes float { 50% { transform: translateY(-10px) rotate(4deg); } }
 @media (max-width: 860px) { .art { margin: 0 0 -40px; max-width: 560px; } }
 </style>
