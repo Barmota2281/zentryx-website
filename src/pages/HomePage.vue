@@ -4,6 +4,7 @@ import HeroSection from '../components/HeroSection.vue'
 import ServicesSection from '../components/ServicesSection.vue'
 import ProjectsSection from '../components/ProjectsSection.vue'
 import ContactSection from '../components/ContactSection.vue'
+import NichesMarquee from '../components/NichesMarquee.vue'
 
 const mainRef = ref(null)
 const curveScale = ref(1)
@@ -44,6 +45,7 @@ onUnmounted(() => {
   <main id="main" ref="mainRef" class="page-main" tabindex="-1">
     <HeroSection />
     <ProjectsSection />
+    <NichesMarquee />
     <ServicesSection />
     <ContactSection />
 

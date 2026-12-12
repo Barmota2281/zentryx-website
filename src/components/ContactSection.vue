@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useLocale } from '../i18n'
+import RevealTitle from './RevealTitle.vue'
 import { getChannels } from '../config/contacts'
 import { brief, restoreDraft, saveDraft } from '../composables/useBrief'
 import { crystal } from '../composables/useCrystal'
@@ -126,7 +127,7 @@ onBeforeUnmount(() => {
 <template>
   <section id="contact" class="band contact" aria-labelledby="h-ct">
     <div class="wrap">
-      <h2 id="h-ct">{{ t.contact.title }}</h2>
+      <RevealTitle id="h-ct">{{ t.contact.title }}</RevealTitle>
       <p class="lead contact__lead">{{ t.contact.lead }}</p>
       <p v-if="online !== null" class="contact__status">
         <span class="contact__dot" :class="{ 'contact__dot--on': online }" aria-hidden="true"></span>{{ online ? flow.online : flow.offline }}

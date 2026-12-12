@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import ServiceIcon from './ServiceIcon.vue'
 import { useLocale } from '../i18n'
+import RevealTitle from './RevealTitle.vue'
 import { pickDirection } from '../composables/useBrief'
 
 const { t } = useLocale()
@@ -13,7 +14,7 @@ const num = (i) => String(i + 1).padStart(2, '0')
   <section class="band" id="services" aria-labelledby="h-sv">
     <div class="wrap layout">
       <header class="intro">
-        <h2 id="h-sv">{{ t.services.title }}</h2>
+        <RevealTitle id="h-sv">{{ t.services.title }}</RevealTitle>
         <p class="lead">{{ t.services.lead }}</p>
       </header>
 
