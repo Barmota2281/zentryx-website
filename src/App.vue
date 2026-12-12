@@ -82,9 +82,13 @@ watch(
   () => route.fullPath,
   async (newPath, oldPath) => {
     await nextTick()
+    const clean = (p) => p?.split('#')[0].split('?')[0]
+    const prev = clean(oldPath)
+    const next = clean(newPath)
+    const isLocaleOnlyChange = (prev === '/' || prev === '/kz') && (next === '/' || next === '/kz')
     if (route.hash) {
       scrollToHash(route.hash)
-    } else if (lenis && newPath.split('#')[0] !== oldPath?.split('#')[0]) {
+    } else if (lenis && next !== prev && !isLocaleOnlyChange) {
       lenis.scrollTo(0, { immediate: true })
     }
   },

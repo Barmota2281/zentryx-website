@@ -5,6 +5,6 @@ import NotFoundPage from './pages/NotFoundPage.vue'
 // Так у каждой версии свой URL, и поисковики индексируют обе.
 export const routes = [
   { path: '/', component: HomePage, meta: { lang: 'ru' } },
-  { path: '/kz', redirect: '/' },
+  { path: '/kz', component: HomePage, meta: { lang: 'kk' } },
   { path: '/:pathMatch(.*)*', component: NotFoundPage, meta: { lang: 'ru', notFound: true } },
 ]

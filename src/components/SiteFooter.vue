@@ -4,6 +4,7 @@ import CircleButton from './CircleButton.vue'
 import SectionLink from './SectionLink.vue'
 import { useLocale } from '../i18n'
 import { getChannels } from '../config/contacts.js'
+import { trackEvent } from '../utils/analytics.js'
 
 const { t, to } = useLocale()
 const channels = getChannels()
@@ -83,6 +84,7 @@ onUnmounted(() => {
           :href="c.href"
           :target="c.key === 'em' ? undefined : '_blank'"
           :rel="c.key === 'em' ? undefined : 'noopener'"
+          @click="trackEvent('contact_click', { channel: c.key, location: 'footer' })"
         >
           <span>{{ c.name }}</span>
         </a>
@@ -95,7 +97,7 @@ onUnmounted(() => {
         </div>
         <div class="footer__socials">
           <span class="meta-label">{{ t.footer.linksLabel }}</span>
-          <div class="social-links">
+          <nav class="social-links" :aria-label="t.nav.footerLabel">
             <SectionLink
               v-for="item in t.nav.items"
               :key="item.id"
@@ -103,7 +105,7 @@ onUnmounted(() => {
             >
               {{ item.label }}
             </SectionLink>
-          </div>
+          </nav>
         </div>
       </div>
     </div>

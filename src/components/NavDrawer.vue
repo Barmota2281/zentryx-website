@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CircleButton from './CircleButton.vue'
 import SectionLink from './SectionLink.vue'
-import { useLocale } from '../i18n'
+import { useLocale, LOCALE_PATH } from '../i18n'
 import { getChannels } from '../config/contacts'
 
 const props = defineProps({
@@ -18,8 +18,8 @@ const { t, lang, setLang, to } = useLocale()
 const channels = computed(() => getChannels())
 
 const langs = [
-  { code: 'ru', label: 'RU' },
-  { code: 'kk', label: 'KZ' },
+  { code: 'ru', label: 'RU', hreflang: 'ru' },
+  { code: 'kk', label: 'KZ', hreflang: 'kk' },
 ]
 
 const isButtonVisible = computed(() => props.showTrigger || props.open)
@@ -140,14 +140,15 @@ onUnmounted(() => {
 
         <div class="drawer__foot">
           <div class="drawer__langs" role="group" :aria-label="t.langLabel">
-            <button
+            <a
               v-for="l in langs"
               :key="l.code"
-              type="button"
-              :aria-pressed="lang === l.code"
+              :href="LOCALE_PATH[l.code]"
+              :hreflang="l.hreflang"
+              :aria-current="lang === l.code ? 'true' : undefined"
               :class="{ on: lang === l.code }"
-              @click="setLang(l.code); close()"
-            >{{ l.label }}</button>
+              @click.prevent="setLang(l.code); close()"
+            >{{ l.label }}</a>
           </div>
 
           <div v-if="channels.length" class="drawer__socials">
@@ -386,22 +387,19 @@ onUnmounted(() => {
   padding: 3px;
 }
 
-.drawer__langs button {
+.drawer__langs a {
   min-width: 42px;
   min-height: 34px;
   display: grid;
   place-items: center;
-  border: 0;
-  background: transparent;
   border-radius: 7px;
-  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   color: #dcd0ff;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.drawer__langs button.on {
+.drawer__langs a.on {
   background: var(--am);
   color: var(--amk);
 }

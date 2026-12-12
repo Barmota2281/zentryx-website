@@ -5,6 +5,7 @@ import RevealTitle from './RevealTitle.vue'
 import { getChannels } from '../config/contacts'
 import { brief, restoreDraft, saveDraft } from '../composables/useBrief'
 import { crystal } from '../composables/useCrystal'
+import { trackEvent } from '../utils/analytics'
 
 const { t } = useLocale()
 const channels = getChannels()
@@ -74,6 +75,7 @@ function onSend(event, channel) {
   status.text = t.value.contact.msg.opened.replace('{c}', channel.name)
   status.kind = 'ok'
   crystal.build = 4
+  trackEvent('generate_lead', { channel: channel.key, direction: brief.dir })
 }
 
 async function onCopy() {
@@ -84,6 +86,7 @@ async function onCopy() {
     status.kind = 'ok'
     copied.value = true
     crystal.build = 4
+    trackEvent('copy_brief', { direction: brief.dir })
     window.clearTimeout(copyTimer)
     copyTimer = window.setTimeout(() => (copied.value = false), 2000)
   } catch {
@@ -217,7 +220,12 @@ onBeforeUnmount(() => {
             <h3 class="contact__sub">{{ t.contact.direct }}</h3>
             <ul class="contact__direct">
               <li v-for="c in channels" :key="c.key">
-                <a :href="c.href" :target="c.key === 'em' ? undefined : '_blank'" :rel="c.key === 'em' ? undefined : 'noopener'">
+                <a
+                  :href="c.href"
+                  :target="c.key === 'em' ? undefined : '_blank'"
+                  :rel="c.key === 'em' ? undefined : 'noopener'"
+                  @click="trackEvent('contact_click', { channel: c.key, location: 'contact_direct' })"
+                >
                   <b>{{ c.name }}</b><span>{{ c.value }}</span>
                 </a>
               </li>

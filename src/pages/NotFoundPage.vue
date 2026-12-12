@@ -2,12 +2,12 @@
 import { useHead } from '@unhead/vue'
 import { useLocale } from '../i18n'
 
-const { t } = useLocale()
+const { t, lang } = useLocale()
 
 useHead({
-  htmlAttrs: { lang: 'ru' },
+  htmlAttrs: { lang: () => lang.value },
   title: () => t.value.notFound.meta,
-  meta: [{ name: 'robots', content: 'noindex' }],
+  meta: [{ name: 'robots', content: 'noindex, nofollow' }],
 })
 </script>
 
