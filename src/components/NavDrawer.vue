@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CircleButton from './CircleButton.vue'
 import SectionLink from './SectionLink.vue'
-import { useLocale, LOCALE_PATH } from '../i18n'
+import { useLocale } from '../i18n'
 import { getChannels } from '../config/contacts'
 
 const props = defineProps({
@@ -14,12 +14,12 @@ const props = defineProps({
 const emit = defineEmits(['update:open'])
 
 const route = useRoute()
-const { t, lang, to } = useLocale()
+const { t, lang, setLang, to } = useLocale()
 const channels = computed(() => getChannels())
 
 const langs = [
-  { code: 'ru', label: 'RU', hreflang: 'ru' },
-  { code: 'kk', label: 'KZ', hreflang: 'kk' },
+  { code: 'ru', label: 'RU' },
+  { code: 'kk', label: 'KZ' },
 ]
 
 const isButtonVisible = computed(() => props.showTrigger || props.open)
@@ -140,14 +140,14 @@ onUnmounted(() => {
 
         <div class="drawer__foot">
           <div class="drawer__langs" role="group" :aria-label="t.langLabel">
-            <RouterLink
+            <button
               v-for="l in langs"
               :key="l.code"
-              :to="LOCALE_PATH[l.code]"
-              :hreflang="l.hreflang"
+              type="button"
+              :aria-pressed="lang === l.code"
               :class="{ on: lang === l.code }"
-              @click="close"
-            >{{ l.label }}</RouterLink>
+              @click="setLang(l.code); close()"
+            >{{ l.label }}</button>
           </div>
 
           <div v-if="channels.length" class="drawer__socials">
@@ -386,19 +386,22 @@ onUnmounted(() => {
   padding: 3px;
 }
 
-.drawer__langs a {
+.drawer__langs button {
   min-width: 42px;
   min-height: 34px;
   display: grid;
   place-items: center;
+  border: 0;
+  background: transparent;
   border-radius: 7px;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   color: #dcd0ff;
-  text-decoration: none;
+  cursor: pointer;
 }
 
-.drawer__langs a.on {
+.drawer__langs button.on {
   background: var(--am);
   color: var(--amk);
 }

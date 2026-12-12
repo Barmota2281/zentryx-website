@@ -1,17 +1,15 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
 import LogoMark from './LogoMark.vue'
 import SectionLink from './SectionLink.vue'
-import { useLocale, LOCALE_PATH } from '../i18n'
+import { useLocale } from '../i18n'
 
 const emit = defineEmits(['open-menu', 'hidden-change'])
 
-const route = useRoute()
-const { t, lang, to } = useLocale()
+const { t, lang, setLang, to } = useLocale()
 const langs = [
-  { code: 'ru', label: 'RU', hreflang: 'ru' },
-  { code: 'kk', label: 'KZ', hreflang: 'kk' },
+  { code: 'ru', label: 'RU' },
+  { code: 'kk', label: 'KZ' },
 ]
 
 const headerRef = ref(null)
@@ -44,13 +42,14 @@ onUnmounted(() => {
 
       <div class="actions">
         <div class="lang" role="group" :aria-label="t.langLabel">
-          <RouterLink
+          <button
             v-for="l in langs"
             :key="l.code"
-            :to="LOCALE_PATH[l.code]"
-            :hreflang="l.hreflang"
+            type="button"
+            :aria-pressed="lang === l.code"
             :class="{ on: lang === l.code }"
-          >{{ l.label }}</RouterLink>
+            @click="setLang(l.code)"
+          >{{ l.label }}</button>
         </div>
 
         <SectionLink class="btn btn-am cta" :to="to('contact')">{{ t.cta }}</SectionLink>
@@ -110,19 +109,22 @@ onUnmounted(() => {
   padding: 3px;
 }
 
-.lang a {
+.lang button {
   min-width: 40px;
   min-height: 36px;
   display: grid;
   place-items: center;
+  border: 0;
+  background: transparent;
   border-radius: 7px;
+  font-family: inherit;
   font-weight: 600;
   font-size: 14px;
   color: #e4daff;
-  text-decoration: none;
+  cursor: pointer;
 }
 
-.lang a.on {
+.lang button.on {
   background: #fff;
   color: var(--vi);
 }
