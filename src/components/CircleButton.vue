@@ -52,7 +52,7 @@ const linkAttrs = computed(() => {
   border-radius: 50%;
   border: 0 solid rgb(255 255 255 / 0.16);
   background: var(--bg);
-  color: #fff;
+  color: var(--ink);
   cursor: pointer;
   text-decoration: none;
   box-shadow: 0 12px 32px rgb(15 11 29 / 0.28);
@@ -87,6 +87,7 @@ const linkAttrs = computed(() => {
   transform: scale(1.06);
   background: var(--vi);
   border-color: transparent;
+  color: #fff;
 }
 
 .circle-btn:active {
