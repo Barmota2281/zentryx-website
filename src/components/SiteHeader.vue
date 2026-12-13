@@ -41,15 +41,21 @@ onUnmounted(() => {
       </SectionLink>
 
       <div class="actions">
-        <div class="lang" role="group" :aria-label="t.langLabel">
+        <div
+            class="lang"
+            role="group"
+            :aria-label="t.langLabel"
+            :style="{ '--active-idx': Math.max(0, langs.findIndex((l) => l.code === lang)) }"
+        >
+          <span class="lang__thumb" aria-hidden="true" />
           <a
-            v-for="l in langs"
-            :key="l.code"
-            :href="LOCALE_PATH[l.code]"
-            :hreflang="l.hreflang"
-            :aria-current="lang === l.code ? 'true' : undefined"
-            :class="{ on: lang === l.code }"
-            @click.prevent="setLang(l.code)"
+              v-for="l in langs"
+              :key="l.code"
+              :href="LOCALE_PATH[l.code]"
+              :hreflang="l.hreflang"
+              :aria-current="lang === l.code ? 'true' : undefined"
+              :class="{ on: lang === l.code }"
+              @click.prevent="setLang(l.code)"
           >{{ l.label }}</a>
         </div>
 
@@ -104,27 +110,57 @@ onUnmounted(() => {
 }
 
 .lang {
-  display: flex;
+  --active-idx: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(42px, 1fr));
   border: 1px solid rgb(255 255 255 / 0.3);
   border-radius: 10px;
   padding: 3px;
 }
 
+.lang__thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 2);
+  border-radius: 7px;
+  background: #fff;
+  transform: translateX(calc(var(--active-idx, 0) * 100%));
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
 .lang a {
-  min-width: 40px;
+  position: relative;
+  z-index: 1;
   min-height: 36px;
   display: grid;
   place-items: center;
   border-radius: 7px;
+  font-family: inherit;
   font-weight: 600;
   font-size: 14px;
-  color: #e4daff;
   text-decoration: none;
+  color: #e4daff;
+  cursor: pointer;
+  transition: color 0.25s ease, transform 0.15s ease;
+}
+
+.lang a:active {
+  transform: scale(0.92);
 }
 
 .lang a.on {
-  background: #fff;
   color: var(--vi);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang__thumb,
+  .lang a {
+    transition: none;
+  }
 }
 
 .cta {
