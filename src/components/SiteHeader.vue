@@ -3,7 +3,9 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import LogoMark from './LogoMark.vue'
 import SectionLink from './SectionLink.vue'
 import { useLocale, LOCALE_PATH } from '../i18n'
+import { useLangCurtain } from '../composables/useLangCurtain'
 
+const { switchWithCurtain } = useLangCurtain()
 const emit = defineEmits(['open-menu', 'hidden-change'])
 
 const { t, lang, setLang, to } = useLocale()
@@ -55,7 +57,7 @@ onUnmounted(() => {
               :hreflang="l.hreflang"
               :aria-current="lang === l.code ? 'true' : undefined"
               :class="{ on: lang === l.code }"
-              @click.prevent="setLang(l.code)"
+              @click.prevent="switchWithCurtain(l.code, lang, setLang); close()"
           >{{ l.label }}</a>
         </div>
 

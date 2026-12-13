@@ -8,6 +8,7 @@ import SiteHeader from './components/SiteHeader.vue'
 import NavDrawer from './components/NavDrawer.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { useLocale } from './i18n'
+import LangCurtain from './components/LangCurtain.vue'
 
 const { t } = useLocale()
 const route = useRoute()
@@ -112,4 +113,5 @@ onBeforeUnmount(() => {
   <NavDrawer v-model:open="menuOpen" :show-trigger="headerHidden" />
   <RouterView />
   <SiteFooter />
+  <LangCurtain />
 </template>
