@@ -38,8 +38,8 @@ const { isRunning, nextLabel, finishCurtain } = useLangCurtain()
   z-index: 999;
   display: grid;
   place-items: center;
-  background: var(--vi);
-  color: #fff;
+  background: var(--bg);
+  color: var(--ink);
   pointer-events: all;
   will-change: transform;
   animation: curtain-sweep 2s cubic-bezier(0.76, 0, 0.24, 1) forwards;
@@ -50,7 +50,7 @@ const { isRunning, nextLabel, finishCurtain } = useLangCurtain()
   left: 0;
   width: 100%;
   height: clamp(64px, 10vw, 120px);
-  fill: var(--vi);
+  fill: var(--bg);
   pointer-events: none;
 }
 
@@ -64,10 +64,9 @@ const { isRunning, nextLabel, finishCurtain } = useLangCurtain()
 
 .lang-curtain__label {
   font-family: var(--display);
-  font-size: clamp(32px, 6vw, 64px);
+  font-size: clamp(28px, 5vw, 56px);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--am);
+  color: var(--ink);
 }
 
 @keyframes curtain-sweep {

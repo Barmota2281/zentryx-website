@@ -18,14 +18,14 @@ export function useLangCurtain() {
             return
         }
 
-        nextLabel.value = code === 'kk' ? 'KZ' : 'RU'
+        nextLabel.value = code === 'kk' ? 'Қазақша' : 'Русский'
         isRunning.value = true
 
         if (swapTimer) window.clearTimeout(swapTimer)
         // Меняем язык в момент, когда шторка полностью перекрыла экран (~45% от 480мс)
         swapTimer = window.setTimeout(() => {
             applyLang(code)
-        }, 405)
+        }, 600)
     }
 
     function finishCurtain() {
