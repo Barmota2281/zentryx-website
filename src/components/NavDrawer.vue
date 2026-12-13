@@ -5,6 +5,9 @@ import CircleButton from './CircleButton.vue'
 import SectionLink from './SectionLink.vue'
 import { useLocale, LOCALE_PATH } from '../i18n'
 import { getChannels } from '../config/contacts'
+import { useLangCurtain } from '../composables/useLangCurtain'
+
+const { switchWithCurtain } = useLangCurtain()
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -147,7 +150,7 @@ onUnmounted(() => {
               :hreflang="l.hreflang"
               :aria-current="lang === l.code ? 'true' : undefined"
               :class="{ on: lang === l.code }"
-              @click.prevent="setLang(l.code); close()"
+              @click.prevent="switchWithCurtain(l.code, lang, setLang); close()"
             >{{ l.label }}</a>
           </div>
 

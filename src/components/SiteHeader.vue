@@ -57,7 +57,7 @@ onUnmounted(() => {
               :hreflang="l.hreflang"
               :aria-current="lang === l.code ? 'true' : undefined"
               :class="{ on: lang === l.code }"
-              @click.prevent="switchWithCurtain(l.code, lang, setLang); close()"
+              @click.prevent="switchWithCurtain(l.code, lang, setLang)"
           >{{ l.label }}</a>
         </div>
 
